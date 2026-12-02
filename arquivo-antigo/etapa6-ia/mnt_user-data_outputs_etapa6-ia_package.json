@@ -1,0 +1,33 @@
+{
+  "name": "gateway-diario-irma-dulce",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Gateway /v1 do Diário de Classe Irmã Dulce (etapas 3 a 6): leitura, Redis e sessões da IA.",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "rotas": "python3 gerar_rotas.py contrato/openapi-v1.2.0.json",
+    "rotas:verificar": "python3 gerar_rotas.py contrato/openapi-v1.2.0.json --verificar",
+    "tipos": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\"",
+    "start": "node --experimental-strip-types src/servidor-node.ts",
+    "contrato": "python3 mesclar_adendo.py ../openapi-v1.json",
+    "contrato:verificar": "python3 mesclar_adendo.py ../openapi-v1.json --verificar",
+    "catalogo": "python3 gerar_catalogo_ia.py contrato/openapi-v1.2.0.json",
+    "catalogo:verificar": "python3 gerar_catalogo_ia.py contrato/openapi-v1.2.0.json --verificar",
+    "mcp": "node --experimental-strip-types src/mcp-stdio.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@supabase/supabase-js": "^2.45.0",
+    "ioredis": "^6.0.0",
+    "jose": "^6.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

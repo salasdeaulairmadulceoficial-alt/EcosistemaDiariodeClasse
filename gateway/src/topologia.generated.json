@@ -1,0 +1,1102 @@
+{
+ "versaoContrato": "1.1.0",
+ "exchanges": [
+  {
+   "nome": "diario.events",
+   "tipo": "topic"
+  },
+  {
+   "nome": "diario.commands",
+   "tipo": "direct"
+  },
+  {
+   "nome": "diario.dlx",
+   "tipo": "direct"
+  }
+ ],
+ "filasEventos": [
+  {
+   "nome": "diario.comunicacao.events",
+   "consumidor": "comunicacao",
+   "ligacoes": [
+    "avaliacao.media_recalculada",
+    "avaliacao.nota_lancada",
+    "cronograma.reposicao_aplicada",
+    "cronograma.reposicao_desfeita",
+    "diplomas.status_alterado",
+    "docentes.contrato_cancelado",
+    "docentes.contrato_invalidado"
+   ]
+  },
+  {
+   "nome": "diario.cronograma.events",
+   "consumidor": "cronograma",
+   "ligacoes": [
+    "docentes.contrato_aceito",
+    "docentes.contrato_cancelado",
+    "docentes.contrato_enviado",
+    "financeiro.folha_fechada",
+    "financeiro.folha_reaberta"
+   ]
+  },
+  {
+   "nome": "diario.diplomas.events",
+   "consumidor": "diplomas",
+   "ligacoes": [
+    "avaliacao.media_recalculada",
+    "avaliacao.nota_lancada"
+   ]
+  },
+  {
+   "nome": "diario.docentes.events",
+   "consumidor": "docentes",
+   "ligacoes": [
+    "cronograma.ocorrencia_registrada",
+    "cronograma.reposicao_aplicada",
+    "cronograma.reposicao_desfeita",
+    "cronograma.sequencia_salva"
+   ]
+  },
+  {
+   "nome": "diario.financeiro.events",
+   "consumidor": "financeiro",
+   "ligacoes": [
+    "cronograma.ocorrencia_registrada",
+    "cronograma.ocorrencia_removida",
+    "cronograma.sequencia_salva",
+    "docentes.contrato_aceito",
+    "docentes.contrato_cancelado",
+    "docentes.contrato_enviado"
+   ]
+  },
+  {
+   "nome": "diario.relatorios.events",
+   "consumidor": "relatorios",
+   "ligacoes": [
+    "avaliacao.chamada_salva"
+   ]
+  }
+ ],
+ "filasComandos": [
+  {
+   "nome": "diario.rpa.tasks",
+   "exchange": "diario.commands",
+   "chave": "diario.rpa.tasks",
+   "uso": "tarefas do RPA"
+  },
+  {
+   "nome": "diario.workers.matriculas-ia",
+   "exchange": "diario.commands",
+   "chave": "diario.workers.matriculas-ia",
+   "uso": "processamento em lote de matrículas via IA"
+  },
+  {
+   "nome": "diario.workers.folha",
+   "exchange": "diario.commands",
+   "chave": "diario.workers.folha",
+   "uso": "geração de folha de pagamento"
+  },
+  {
+   "nome": "diario.workers.emails",
+   "exchange": "diario.commands",
+   "chave": "diario.workers.emails",
+   "uso": "disparos massivos de e-mail"
+  }
+ ],
+ "filasCompensacao": [
+  {
+   "nome": "diario.cronograma.compensacoes",
+   "emissor": "cronograma",
+   "exchange": "diario.commands",
+   "chave": "diario.cronograma.compensacoes",
+   "origem": "proposta da etapa 5 (ainda não está no contrato)"
+  },
+  {
+   "nome": "diario.docentes.compensacoes",
+   "emissor": "docentes",
+   "exchange": "diario.commands",
+   "chave": "diario.docentes.compensacoes",
+   "origem": "proposta da etapa 5 (ainda não está no contrato)"
+  },
+  {
+   "nome": "diario.financeiro.compensacoes",
+   "emissor": "financeiro",
+   "exchange": "diario.commands",
+   "chave": "diario.financeiro.compensacoes",
+   "origem": "proposta da etapa 5 (ainda não está no contrato)"
+  }
+ ],
+ "compensacoes": [
+  {
+   "ida": "docentes.contrato_enviado",
+   "compensacao": "docentes.contrato_cancelado",
+   "emissor": "docentes"
+  },
+  {
+   "ida": "cronograma.reposicao_aplicada",
+   "compensacao": "cronograma.reposicao_desfeita",
+   "emissor": "cronograma"
+  },
+  {
+   "ida": "cronograma.ocorrencia_registrada",
+   "compensacao": "cronograma.ocorrencia_removida",
+   "emissor": "cronograma"
+  },
+  {
+   "ida": "financeiro.folha_fechada",
+   "compensacao": "financeiro.folha_reaberta",
+   "emissor": "financeiro"
+  }
+ ],
+ "eventos": {
+  "avaliacao.chamada_salva": {
+   "emissor": "avaliacao",
+   "consumidores": [
+    "relatorios"
+   ],
+   "schema": "EventoAvaliacaoChamadaSalva",
+   "compensacao": null
+  },
+  "avaliacao.media_recalculada": {
+   "emissor": "avaliacao",
+   "consumidores": [
+    "comunicacao",
+    "diplomas"
+   ],
+   "schema": "EventoAvaliacaoMediaRecalculada",
+   "compensacao": null
+  },
+  "avaliacao.nota_lancada": {
+   "emissor": "avaliacao",
+   "consumidores": [
+    "comunicacao",
+    "diplomas"
+   ],
+   "schema": "EventoAvaliacaoNotaLancada",
+   "compensacao": null
+  },
+  "cronograma.ocorrencia_registrada": {
+   "emissor": "cronograma",
+   "consumidores": [
+    "financeiro",
+    "docentes"
+   ],
+   "schema": "EventoCronogramaOcorrenciaRegistrada",
+   "compensacao": "cronograma.ocorrencia_removida"
+  },
+  "cronograma.ocorrencia_removida": {
+   "emissor": "cronograma",
+   "consumidores": [
+    "financeiro"
+   ],
+   "schema": "EventoCronogramaOcorrenciaRemovida",
+   "compensacao": null
+  },
+  "cronograma.reposicao_aplicada": {
+   "emissor": "cronograma",
+   "consumidores": [
+    "docentes",
+    "comunicacao"
+   ],
+   "schema": "EventoCronogramaReposicaoAplicada",
+   "compensacao": "cronograma.reposicao_desfeita"
+  },
+  "cronograma.reposicao_desfeita": {
+   "emissor": "cronograma",
+   "consumidores": [
+    "docentes",
+    "comunicacao"
+   ],
+   "schema": "EventoCronogramaReposicaoDesfeita",
+   "compensacao": null
+  },
+  "cronograma.sequencia_salva": {
+   "emissor": "cronograma",
+   "consumidores": [
+    "docentes",
+    "financeiro"
+   ],
+   "schema": "EventoCronogramaSequenciaSalva",
+   "compensacao": null
+  },
+  "diplomas.status_alterado": {
+   "emissor": "diplomas",
+   "consumidores": [
+    "comunicacao"
+   ],
+   "schema": "EventoDiplomasStatusAlterado",
+   "compensacao": null
+  },
+  "docentes.contrato_aceito": {
+   "emissor": "docentes",
+   "consumidores": [
+    "cronograma",
+    "financeiro"
+   ],
+   "schema": "EventoDocentesContratoAceito",
+   "compensacao": null
+  },
+  "docentes.contrato_cancelado": {
+   "emissor": "docentes",
+   "consumidores": [
+    "cronograma",
+    "financeiro",
+    "comunicacao"
+   ],
+   "schema": "EventoDocentesContratoCancelado",
+   "compensacao": null
+  },
+  "docentes.contrato_enviado": {
+   "emissor": "docentes",
+   "consumidores": [
+    "cronograma",
+    "financeiro"
+   ],
+   "schema": "EventoDocentesContratoEnviado",
+   "compensacao": "docentes.contrato_cancelado"
+  },
+  "docentes.contrato_invalidado": {
+   "emissor": "docentes",
+   "consumidores": [
+    "comunicacao"
+   ],
+   "schema": "EventoDocentesContratoInvalidado",
+   "compensacao": null
+  },
+  "financeiro.folha_fechada": {
+   "emissor": "financeiro",
+   "consumidores": [
+    "cronograma"
+   ],
+   "schema": "EventoFinanceiroFolhaFechada",
+   "compensacao": "financeiro.folha_reaberta"
+  },
+  "financeiro.folha_reaberta": {
+   "emissor": "financeiro",
+   "consumidores": [
+    "cronograma"
+   ],
+   "schema": "EventoFinanceiroFolhaReaberta",
+   "compensacao": null
+  },
+  "plataforma.backup_concluido": {
+   "emissor": "plataforma",
+   "consumidores": [],
+   "schema": "EventoPlataformaBackupConcluido",
+   "compensacao": null
+  }
+ },
+ "schemas": {
+  "envelope": {
+   "title": "EnvelopeEvento",
+   "description": "Envelope comum dos eventos de domínio. Entrega pelo menos uma vez; consumidores devem ser idempotentes pelo id.",
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid",
+     "description": "Chave de idempotência da mensagem."
+    },
+    "type": {
+     "type": "string",
+     "pattern": "^[a-z]+\\.[a-z_]+$"
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "tenant_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "actor_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "data": {
+     "type": "object"
+    },
+    "version": {
+     "const": 1
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "occurred_at",
+    "tenant_id",
+    "actor_id",
+    "data",
+    "version"
+   ],
+   "additionalProperties": false,
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+  },
+  "avaliacao.chamada_salva": {
+   "title": "avaliacao.chamada_salva",
+   "description": "Chamada salva. Emissor: avaliacao. Consumidores: relatorios.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "avaliacao.chamada_salva"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "data": {
+       "type": "string",
+       "format": "date"
+      },
+      "presentes": {
+       "type": "integer"
+      },
+      "ausentes": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "disciplina_id",
+      "data",
+      "presentes",
+      "ausentes"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/avaliacao.chamada_salva.schema.json"
+  },
+  "avaliacao.media_recalculada": {
+   "title": "avaliacao.media_recalculada",
+   "description": "Média final recalculada. Emissor: avaliacao. Consumidores: comunicacao, diplomas.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "avaliacao.media_recalculada"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "student_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "media_final": {
+       "type": "number"
+      },
+      "situacao": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "student_id",
+      "disciplina_id",
+      "media_final",
+      "situacao"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/avaliacao.media_recalculada.schema.json"
+  },
+  "avaliacao.nota_lancada": {
+   "title": "avaliacao.nota_lancada",
+   "description": "Nota lançada. Emissor: avaliacao. Consumidores: comunicacao, diplomas.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "avaliacao.nota_lancada"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "student_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "numero_avaliacao": {
+       "type": "integer"
+      },
+      "valor": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "student_id",
+      "disciplina_id",
+      "numero_avaliacao",
+      "valor"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/avaliacao.nota_lancada.schema.json"
+  },
+  "cronograma.ocorrencia_registrada": {
+   "title": "cronograma.ocorrencia_registrada",
+   "description": "Ocorrência registrada em uma aula. Emissor: cronograma. Consumidores: financeiro, docentes.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "cronograma.ocorrencia_registrada"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "aula_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "turma_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "status": {
+       "type": "string"
+      },
+      "status_anterior": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "motivo": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "aula_id",
+      "turma_id",
+      "disciplina_id",
+      "status",
+      "status_anterior"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/cronograma.ocorrencia_registrada.schema.json"
+  },
+  "cronograma.ocorrencia_removida": {
+   "title": "cronograma.ocorrencia_removida",
+   "description": "Ocorrência removida; compensa cronograma.ocorrencia_registrada. Emissor: cronograma. Consumidores: financeiro.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "cronograma.ocorrencia_removida"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "aula_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "status_restaurado": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "aula_id",
+      "status_restaurado"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/cronograma.ocorrencia_removida.schema.json"
+  },
+  "cronograma.reposicao_aplicada": {
+   "title": "cronograma.reposicao_aplicada",
+   "description": "Reposição de aula aplicada. Emissor: cronograma. Consumidores: docentes, comunicacao.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "cronograma.reposicao_aplicada"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "reposicao_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "nova_data_termino": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     "required": [
+      "reposicao_id",
+      "disciplina_id",
+      "nova_data_termino"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/cronograma.reposicao_aplicada.schema.json"
+  },
+  "cronograma.reposicao_desfeita": {
+   "title": "cronograma.reposicao_desfeita",
+   "description": "Reposição desfeita; compensa cronograma.reposicao_aplicada. Emissor: cronograma. Consumidores: docentes, comunicacao.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "cronograma.reposicao_desfeita"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "reposicao_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "nova_data_termino": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     "required": [
+      "reposicao_id",
+      "disciplina_id",
+      "nova_data_termino"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/cronograma.reposicao_desfeita.schema.json"
+  },
+  "cronograma.sequencia_salva": {
+   "title": "cronograma.sequencia_salva",
+   "description": "Sequência de disciplinas de uma turma salva. Emissor: cronograma. Consumidores: docentes, financeiro.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "cronograma.sequencia_salva"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "turma_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplinas": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "nome": {
+          "type": "string"
+         },
+         "turno": {
+          "type": "string"
+         },
+         "inicio": {
+          "type": "string",
+          "format": "date"
+         },
+         "termino": {
+          "type": "string",
+          "format": "date"
+         },
+         "professor_id": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "carga": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "id",
+         "nome",
+         "turno",
+         "inicio",
+         "termino",
+         "professor_id",
+         "carga"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "turma_id",
+      "disciplinas"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/cronograma.sequencia_salva.schema.json"
+  },
+  "diplomas.status_alterado": {
+   "title": "diplomas.status_alterado",
+   "description": "Status do diploma alterado. Emissor: diplomas. Consumidores: comunicacao.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "diplomas.status_alterado"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "diploma_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "de": {
+       "type": "string"
+      },
+      "para": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "diploma_id",
+      "de",
+      "para"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/diplomas.status_alterado.schema.json"
+  },
+  "docentes.contrato_aceito": {
+   "title": "docentes.contrato_aceito",
+   "description": "Contrato aceito pelo professor. Emissor: docentes. Consumidores: cronograma, financeiro.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "docentes.contrato_aceito"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "contrato_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "professor_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "aceite_em": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     "required": [
+      "contrato_id",
+      "professor_id",
+      "disciplina_id",
+      "aceite_em"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/docentes.contrato_aceito.schema.json"
+  },
+  "docentes.contrato_cancelado": {
+   "title": "docentes.contrato_cancelado",
+   "description": "Evento compensatório (novo na 1.1.0): reverte docentes.contrato_enviado quando uma etapa downstream falha ou o contrato é cancelado. Emissor: docentes. Consumidores: cronograma, financeiro, comunicacao.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "docentes.contrato_cancelado"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "contrato_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "professor_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "motivo": {
+       "type": "string",
+       "minLength": 1
+      },
+      "cancelado_em": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     "required": [
+      "contrato_id",
+      "professor_id",
+      "disciplina_id",
+      "motivo",
+      "cancelado_em"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/docentes.contrato_cancelado.schema.json"
+  },
+  "docentes.contrato_enviado": {
+   "title": "docentes.contrato_enviado",
+   "description": "Contrato enviado para aceite. Emissor: docentes. Consumidores: cronograma, financeiro.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "docentes.contrato_enviado"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "contrato_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "professor_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     "required": [
+      "contrato_id",
+      "professor_id",
+      "disciplina_id"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/docentes.contrato_enviado.schema.json"
+  },
+  "docentes.contrato_invalidado": {
+   "title": "docentes.contrato_invalidado",
+   "description": "Contrato invalidado por mudança no cronograma. Emissor: docentes. Consumidores: comunicacao.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "docentes.contrato_invalidado"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "contrato_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "disciplina_id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "motivo": {
+       "type": "string",
+       "enum": [
+        "turno",
+        "valor",
+        "conteudo",
+        "professor",
+        "datas",
+        "carga"
+       ]
+      }
+     },
+     "required": [
+      "contrato_id",
+      "disciplina_id",
+      "motivo"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/docentes.contrato_invalidado.schema.json"
+  },
+  "financeiro.folha_fechada": {
+   "title": "financeiro.folha_fechada",
+   "description": "Folha mensal fechada. Emissor: financeiro. Consumidores: cronograma.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "financeiro.folha_fechada"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "mes_referencia": {
+       "type": "string",
+       "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+      }
+     },
+     "required": [
+      "mes_referencia"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/financeiro.folha_fechada.schema.json"
+  },
+  "financeiro.folha_reaberta": {
+   "title": "financeiro.folha_reaberta",
+   "description": "Evento compensatório (novo na 1.1.0): reverte financeiro.folha_fechada. Só é emitido após X-Step-Up-Token válido e com registro na trilha de auditoria. Emissor: financeiro. Consumidores: cronograma.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "financeiro.folha_reaberta"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "mes_referencia": {
+       "type": "string",
+       "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+      },
+      "motivo": {
+       "type": "string",
+       "minLength": 1
+      },
+      "reaberta_em": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     "required": [
+      "mes_referencia",
+      "motivo",
+      "reaberta_em"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/financeiro.folha_reaberta.schema.json"
+  },
+  "plataforma.backup_concluido": {
+   "title": "plataforma.backup_concluido",
+   "description": "Backup concluído. Emissor: plataforma. Consumidores: nenhum.",
+   "allOf": [
+    {
+     "$ref": "https://diario.irmadulce/schemas/eventos/envelope.schema.json"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "plataforma.backup_concluido"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "tamanho": {
+       "type": "integer"
+      },
+      "origem": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "tamanho",
+      "origem"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "data"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://diario.irmadulce/schemas/eventos/plataforma.backup_concluido.schema.json"
+  }
+ }
+}

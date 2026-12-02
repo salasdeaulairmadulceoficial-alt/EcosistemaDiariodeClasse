@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.irmadulce.example/schemas/BiometriaVocalRequest.schema.json",
+  "title": "BiometriaVocalRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audio",
+    "context_hash"
+  ],
+  "properties": {
+    "audio": {
+      "type": "string",
+      "format": "binary",
+      "description": "Arquivo de áudio WAV ou FLAC, máximo 10 MB."
+    },
+    "context_hash": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128,
+      "description": "Hash da intenção do comando RPA que será autorizado."
+    }
+  }
+}

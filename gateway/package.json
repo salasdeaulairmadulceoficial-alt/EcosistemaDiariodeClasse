@@ -1,0 +1,41 @@
+{
+  "name": "gateway-diario-irma-dulce",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Gateway /v1 do Diário de Classe Irmã Dulce: leitura, Redis, mensageria e IA.",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "rotas": "python3 ../scripts/gerar_rotas.py ../contratos/openapi-v1.2.0.json",
+    "rotas:verificar": "python3 ../scripts/gerar_rotas.py ../contratos/openapi-v1.2.0.json --verificar",
+    "topologia": "python3 ../scripts/gerar_topologia.py ../contratos/openapi-v1.json",
+    "topologia:verificar": "python3 ../scripts/gerar_topologia.py ../contratos/openapi-v1.json --verificar",
+    "contrato": "python3 ../scripts/mesclar_adendo.py ../contratos/openapi-v1.json",
+    "contrato:verificar": "python3 ../scripts/mesclar_adendo.py ../contratos/openapi-v1.json --verificar",
+    "catalogo": "python3 ../scripts/gerar_catalogo_ia.py ../contratos/openapi-v1.2.0.json",
+    "catalogo:verificar": "python3 ../scripts/gerar_catalogo_ia.py ../contratos/openapi-v1.2.0.json --verificar",
+    "tipos": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\"",
+    "start": "node --experimental-strip-types src/servidor-node.ts",
+    "mcp": "node --experimental-strip-types src/mcp-stdio.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@supabase/supabase-js": "^2.45.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "amqplib": "^0.10.4",
+    "ioredis": "^6.0.0",
+    "jose": "^6.0.0",
+    "pg": "^8.12.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.5",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.6.0"
+  }
+}

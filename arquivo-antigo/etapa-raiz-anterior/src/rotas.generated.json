@@ -1,0 +1,4480 @@
+{
+ "versaoContrato": "1.1.0",
+ "rotas": [
+  {
+   "metodo": "GET",
+   "caminho": "/anotacoes",
+   "regex": "^/anotacoes$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Anotação pedagógica",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/anotacoes",
+   "tabela": "anotacoes",
+   "schema": "Anotacoes",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "turma_id",
+    "titulo",
+    "conteudo",
+    "tipo",
+    "prioridade",
+    "disciplina",
+    "status_acompanhamento",
+    "observacao_admin",
+    "created_at",
+    "updated_at",
+    "professor_nome"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "tipo",
+     "tipo": "string"
+    },
+    {
+     "nome": "status_acompanhamento",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/anotacoes",
+   "regex": "^/anotacoes$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Anotação pedagógica",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/auditoria",
+   "regex": "^/auditoria$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Trilha de auditoria",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/auditoria",
+   "tabela": "audit_trail",
+   "schema": "AuditTrail",
+   "colunas": [
+    "id",
+    "user_id",
+    "usuario_responsavel",
+    "acao",
+    "tabela_afetada",
+    "registro_id",
+    "valor_anterior",
+    "valor_novo",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "tabela_afetada",
+     "tipo": "string"
+    },
+    {
+     "nome": "registro_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "acao",
+     "tipo": "string"
+    }
+   ],
+   "intervalo": "created_at",
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/aulas",
+   "regex": "^/aulas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Aula do cronograma mestre",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/aulas",
+   "tabela": "cronograma_mestre",
+   "schema": "CronogramaMestre",
+   "colunas": [
+    "id",
+    "user_id",
+    "turma_id",
+    "disciplina_id",
+    "professor_id",
+    "data_aula",
+    "hora_inicio",
+    "hora_fim",
+    "valor_calculado",
+    "status_aula",
+    "status_financeiro",
+    "aceite_professor",
+    "observacoes",
+    "created_at",
+    "updated_at",
+    "sequencia_disciplina_id",
+    "aceite_por",
+    "aceite_em"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "sequencia_disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status_aula",
+     "tipo": "string"
+    },
+    {
+     "nome": "status_financeiro",
+     "tipo": "string"
+    }
+   ],
+   "intervalo": "data_aula",
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/aulas",
+   "regex": "^/aulas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Aula do cronograma mestre",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/aulas/aceite",
+   "regex": "^/aulas/aceite$",
+   "papeis": [
+    "P"
+   ],
+   "nivelIa": 0,
+   "confirmacao": "bloqueada",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Aceitar aulas (professor)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/auth/biometria-vocal",
+   "regex": "^/auth/biometria-vocal$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 0,
+   "confirmacao": "bloqueada",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Validar biometria vocal (opcional)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/auth/me",
+   "regex": "^/auth/me$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Contexto do usuário autenticado",
+   "tipo": "contexto",
+   "implementado": true
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/auth/step-up",
+   "regex": "^/auth/step-up$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 0,
+   "confirmacao": "bloqueada",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Reautenticação para operações sensíveis",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/autorizacoes-escolares",
+   "regex": "^/autorizacoes-escolares$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Signatário escolar (diretora/secretária)",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/autorizacoes-escolares",
+   "tabela": "autorizacoes_escolares",
+   "schema": "AutorizacoesEscolares",
+   "colunas": [
+    "id",
+    "user_id",
+    "ordem",
+    "nome",
+    "autorizacao",
+    "ano",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/autorizacoes-escolares",
+   "regex": "^/autorizacoes-escolares$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Signatário escolar (diretora/secretária)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/backlog",
+   "regex": "^/backlog$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Item de backlog de acompanhamento",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/backlog",
+   "tabela": "backlog_anotacoes",
+   "schema": "BacklogAnotacoes",
+   "colunas": [
+    "id",
+    "user_id",
+    "anotacao_id",
+    "responsavel_tipo",
+    "responsavel_nome",
+    "professor_id",
+    "titulo",
+    "descricao",
+    "status",
+    "prioridade",
+    "lido",
+    "created_at",
+    "updated_at",
+    "quadro"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "anotacao_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "quadro",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/backlog",
+   "regex": "^/backlog$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Item de backlog de acompanhamento",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/backups",
+   "regex": "^/backups$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar backups",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/backups",
+   "regex": "^/backups$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": true,
+   "resumo": "Criar backup agora",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/backups/agendamento",
+   "regex": "^/backups/agendamento$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter agendamento diário",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "PUT",
+   "caminho": "/backups/agendamento",
+   "regex": "^/backups/agendamento$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Definir agendamento diário",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/backups/download-url",
+   "regex": "^/backups/download-url$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Gerar link de download",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/backups/restauracao",
+   "regex": "^/backups/restauracao$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": true,
+   "resumo": "Restaurar backup",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/cascatas-feriado",
+   "regex": "^/cascatas-feriado$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Registro de realocação por feriado",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/cascatas-feriado",
+   "tabela": "cascade_logs",
+   "schema": "CascadeLogs",
+   "colunas": [
+    "id",
+    "user_id",
+    "feriado_data",
+    "feriado_nome",
+    "total_aulas_realocadas",
+    "detalhes",
+    "aplicado_em",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [],
+   "intervalo": "aplicado_em",
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/cascatas-feriado",
+   "regex": "^/cascatas-feriado$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Registro de realocação por feriado",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/catalogo-disciplinas",
+   "regex": "^/catalogo-disciplinas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Disciplina do catálogo",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/catalogo-disciplinas",
+   "tabela": "cad_disciplinas",
+   "schema": "CadDisciplinas",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "carga_horaria",
+    "curso",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "curso",
+     "tipo": "string"
+    }
+   ],
+   "busca": [
+    "nome"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/catalogo-disciplinas",
+   "regex": "^/catalogo-disciplinas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Disciplina do catálogo",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/contas-administrativas",
+   "regex": "^/contas-administrativas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar contas administrativas",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/contas-administrativas",
+   "regex": "^/contas-administrativas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Criar conta administrativa",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/contestacoes",
+   "regex": "^/contestacoes$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Contestação de pagamento",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/contestacoes",
+   "tabela": "contestacoes",
+   "schema": "Contestacoes",
+   "colunas": [
+    "id",
+    "user_id",
+    "professor_id",
+    "mes_referencia",
+    "descricao",
+    "status",
+    "resposta",
+    "respondido_por",
+    "respondido_em",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "mes_referencia",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/contestacoes",
+   "regex": "^/contestacoes$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Contestação de pagamento",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/contratos",
+   "regex": "^/contratos$",
+   "papeis": [
+    "M",
+    "A",
+    "P"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Contrato de professor (versão enviada)",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/contratos",
+   "tabela": "contratos_professores",
+   "schema": "ContratosProfessores",
+   "colunas": [
+    "id",
+    "user_id",
+    "professor_id",
+    "disciplina_id",
+    "turma_id",
+    "contrato_numero",
+    "professor_nome",
+    "professor_email",
+    "disciplina_nome",
+    "turma_nome",
+    "periodo_inicio",
+    "periodo_fim",
+    "dias",
+    "ch_total",
+    "ch_diaria",
+    "valor_hora",
+    "valor_total",
+    "status",
+    "erro",
+    "gmail_message_id",
+    "snapshot",
+    "enviado_em",
+    "created_at",
+    "updated_at",
+    "aceite_por",
+    "aceite_em",
+    "substituido_por",
+    "documentos_pdf"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "naoSuportados": [
+    "vigentes"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/contratos",
+   "regex": "^/contratos$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar contrato para aceite",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/contratos/previa",
+   "regex": "^/contratos/previa$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Prévia do contrato e plano de aulas",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/diplomas",
+   "regex": "^/diplomas$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Processo de emissão de diploma",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/diplomas",
+   "tabela": "diplomas",
+   "schema": "Diplomas",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "student_name",
+    "student_document",
+    "course",
+    "status",
+    "entry_date",
+    "print_date",
+    "signature_deadline",
+    "data_validated",
+    "notification_status",
+    "coren_orientation_sent",
+    "delivery_protocol",
+    "archived",
+    "observacoes",
+    "created_at",
+    "updated_at",
+    "copia_identidade_ok",
+    "doc_entrada_ok",
+    "turma_id",
+    "student_rg",
+    "nome_pai",
+    "nome_mae",
+    "naturalidade_cidade",
+    "naturalidade_uf",
+    "data_nascimento",
+    "instituicao",
+    "ano_letivo",
+    "base_legal",
+    "cidade_emissao",
+    "periodo_estagio_inicio",
+    "periodo_estagio_fim",
+    "componentes",
+    "totais_carga_horaria",
+    "diploma_arquivo_path",
+    "diploma_gerado_em",
+    "diploma_geracao_status",
+    "diploma_geracao_erro",
+    "diploma_pendencias"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "archived",
+     "tipo": "boolean"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/diplomas",
+   "regex": "^/diplomas$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Processo de emissão de diploma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/disciplinas",
+   "regex": "^/disciplinas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Disciplina da turma (item de sequência)",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/disciplinas",
+   "tabela": "disciplinas",
+   "schema": "Disciplinas",
+   "colunas": [
+    "id",
+    "user_id",
+    "turma_id",
+    "nome",
+    "turno",
+    "curso",
+    "data_inicio",
+    "data_termino",
+    "carga_horaria_diaria",
+    "carga_horaria_total",
+    "dias_uteis",
+    "dias_subtraidos",
+    "nome_professor",
+    "created_at",
+    "updated_at",
+    "professor_id",
+    "sequencia_ativa"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "sequencia_ativa",
+     "tipo": "boolean"
+    }
+   ],
+   "vigenteEm": [
+    "data_inicio",
+    "data_termino"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/disciplinas",
+   "regex": "^/disciplinas$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Disciplina da turma (item de sequência)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/documentos-conteudo",
+   "regex": "^/documentos-conteudo$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Documento de conteúdo programático",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/documentos-conteudo",
+   "tabela": "conteudo_programatico_docs",
+   "schema": "ConteudoProgramaticoDocs",
+   "colunas": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "turma_id",
+    "nome_arquivo",
+    "tipo_arquivo",
+    "tamanho_bytes",
+    "storage_path",
+    "descricao",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/documentos-conteudo",
+   "regex": "^/documentos-conteudo$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Documento de conteúdo programático",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/emails/evolucao-pedagogica/lote",
+   "regex": "^/emails/evolucao-pedagogica/lote$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar 'Evolução Pedagógica' por turmas",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/estagios-alunos",
+   "regex": "^/estagios-alunos$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Estágio do aluno",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/estagios-alunos",
+   "tabela": "estagios_alunos",
+   "schema": "EstagiosAlunos",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "turma_id",
+    "disciplina",
+    "campo_estagio",
+    "data_inicio",
+    "data_termino",
+    "observacoes",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/estagios-alunos",
+   "regex": "^/estagios-alunos$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Estágio do aluno",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/estudantes",
+   "regex": "^/estudantes$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Estudante",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/estudantes",
+   "tabela": "students",
+   "schema": "Students",
+   "colunas": [
+    "id",
+    "user_id",
+    "matricula",
+    "nome",
+    "data_nascimento",
+    "cpf",
+    "rg",
+    "titulo_eleitoral",
+    "local_nascimento",
+    "estado_nascimento",
+    "nome_pai",
+    "nome_mae",
+    "telefone",
+    "email",
+    "endereco",
+    "data_matricula",
+    "turma_id",
+    "status",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {
+    "P": [
+     "cpf",
+     "rg",
+     "titulo_eleitoral",
+     "endereco"
+    ],
+    "D": [
+     "cpf",
+     "rg",
+     "titulo_eleitoral",
+     "endereco"
+    ]
+   },
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "matricula",
+     "tipo": "string"
+    }
+   ],
+   "busca": [
+    "nome",
+    "matricula"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/estudantes",
+   "regex": "^/estudantes$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Estudante",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/feriados",
+   "regex": "^/feriados$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Feriado",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/feriados",
+   "tabela": "feriados",
+   "schema": "Feriados",
+   "colunas": [
+    "id",
+    "user_id",
+    "data",
+    "nome",
+    "tipo",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "tipo",
+     "tipo": "string"
+    }
+   ],
+   "intervalo": "data",
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/feriados",
+   "regex": "^/feriados$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Feriado",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/folhas",
+   "regex": "^/folhas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Fechamento de folha mensal",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/folhas",
+   "tabela": "folha_fechamento",
+   "schema": "FolhaFechamento",
+   "colunas": [
+    "id",
+    "user_id",
+    "mes_referencia",
+    "status",
+    "fechada_por",
+    "fechada_em",
+    "observacoes",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "mes_referencia",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/folhas",
+   "regex": "^/folhas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Criar — Fechamento de folha mensal",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/importacoes/conteudo/disciplinas",
+   "regex": "^/importacoes/conteudo/disciplinas$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Extrair conteúdo por disciplina (IA)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/importacoes/conteudo/plano",
+   "regex": "^/importacoes/conteudo/plano$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Gerar plano de aulas a partir da ementa (IA)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/importacoes/diplomas",
+   "regex": "^/importacoes/diplomas$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Ler diploma (texto ou foto) (IA)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/importacoes/matriculas/ficha",
+   "regex": "^/importacoes/matriculas/ficha$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Extrair ficha de matrícula de foto (IA/OCR)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/importacoes/matriculas/texto",
+   "regex": "^/importacoes/matriculas/texto$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Extrair matrículas de texto (IA)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/informativos/lote",
+   "regex": "^/informativos/lote$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar Informativo de Notas por turma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/internal/cron/backup",
+   "regex": "^/internal/cron/backup$",
+   "papeis": [
+    "S"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Backup agendado (máquina)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/logs-preditivos",
+   "regex": "^/logs-preditivos$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Log de impacto financeiro",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/logs-preditivos",
+   "tabela": "logs_preditivos",
+   "schema": "LogsPreditivos",
+   "colunas": [
+    "id",
+    "user_id",
+    "aula_id",
+    "tipo_alteracao",
+    "custo_adicional",
+    "descricao",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "aula_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "tipo_alteracao",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/logs-preditivos",
+   "regex": "^/logs-preditivos$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Log de impacto financeiro",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/matriculas-visitantes",
+   "regex": "^/matriculas-visitantes$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Matrícula visitante (disciplina em outra turma)",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/matriculas-visitantes",
+   "tabela": "class_guest_enrollments",
+   "schema": "ClassGuestEnrollments",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "class_id",
+    "subject_id",
+    "origin_class_id",
+    "start_date",
+    "end_date",
+    "status",
+    "notes",
+    "created_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "class_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "subject_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/matriculas-visitantes",
+   "regex": "^/matriculas-visitantes$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Matrícula visitante (disciplina em outra turma)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/medias",
+   "regex": "^/medias$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Média do aluno na disciplina",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/medias",
+   "tabela": "medias_alunos",
+   "schema": "MediasAlunos",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "disciplina_id",
+    "media_parcial",
+    "media_final",
+    "bonus",
+    "situacao",
+    "total_avaliacoes",
+    "avaliacoes_travadas",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "situacao",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/medias",
+   "regex": "^/medias$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Média do aluno na disciplina",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/notas",
+   "regex": "^/notas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Nota de avaliação",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/notas",
+   "tabela": "notas",
+   "schema": "Notas",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "disciplina_id",
+    "numero_avaliacao",
+    "nome_avaliacao",
+    "valor",
+    "bonus",
+    "peso",
+    "is_locked",
+    "notificacao_status",
+    "notificacao_enviada_em",
+    "valor_notificado",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "numero_avaliacao",
+     "tipo": "integer"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/notas",
+   "regex": "^/notas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Nota de avaliação",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "PUT",
+   "caminho": "/notas/lote",
+   "regex": "^/notas/lote$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Lançar notas (upsert em lote)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/padroes-disciplinas",
+   "regex": "^/padroes-disciplinas$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Padrão de carga por disciplina/turno",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/padroes-disciplinas",
+   "tabela": "padroes_disciplinas",
+   "schema": "PadroesDisciplinas",
+   "colunas": [
+    "id",
+    "user_id",
+    "turno",
+    "nome",
+    "carga_horaria_total",
+    "carga_horaria_diaria",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "turno",
+     "tipo": "string"
+    }
+   ],
+   "busca": [
+    "nome"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/padroes-disciplinas",
+   "regex": "^/padroes-disciplinas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Padrão de carga por disciplina/turno",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/periodos-letivos",
+   "regex": "^/periodos-letivos$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Período letivo",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/periodos-letivos",
+   "tabela": "periodos_letivos",
+   "schema": "PeriodosLetivos",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "data_inicio",
+    "data_fim",
+    "ano_letivo",
+    "ativo",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "ano_letivo",
+     "tipo": "integer"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/periodos-letivos",
+   "regex": "^/periodos-letivos$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Período letivo",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/planos-aula",
+   "regex": "^/planos-aula$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Plano de aula (conteúdo programático dia a dia)",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/planos-aula",
+   "tabela": "conteudo_programatico_aulas",
+   "schema": "ConteudoProgramaticoAulas",
+   "colunas": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "turma_id",
+    "disciplina_nome",
+    "data_aula",
+    "topico",
+    "objetivo",
+    "metodologia",
+    "recursos",
+    "tipo_avaliacao",
+    "observacoes",
+    "status",
+    "created_at",
+    "updated_at",
+    "turno"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/planos-aula",
+   "regex": "^/planos-aula$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Plano de aula (conteúdo programático dia a dia)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/presencas",
+   "regex": "^/presencas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Registro de presença",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/presencas",
+   "tabela": "presencas",
+   "schema": "Presencas",
+   "colunas": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "student_id",
+    "data",
+    "status",
+    "justificativa",
+    "created_at",
+    "updated_at",
+    "horario_inicio",
+    "horario_salvamento",
+    "notificacao_enviada",
+    "aula_programatica_id",
+    "conteudo_ministrado",
+    "observacoes_aula"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "data",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "intervalo": "data",
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/presencas",
+   "regex": "^/presencas$",
+   "papeis": [
+    "M",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Registro de presença",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "PUT",
+   "caminho": "/presencas/lote",
+   "regex": "^/presencas/lote$",
+   "papeis": [
+    "M",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Salvar chamada (upsert em lote)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/professores",
+   "regex": "^/professores$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Professor",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/professores",
+   "tabela": "cad_professores",
+   "schema": "CadProfessores",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "email",
+    "telefone",
+    "valor_hora",
+    "especialidade",
+    "status",
+    "created_at",
+    "updated_at",
+    "rg",
+    "cpf",
+    "data_nascimento",
+    "endereco",
+    "telefone2",
+    "formacao",
+    "indicacao",
+    "funcao",
+    "experiencia",
+    "coren",
+    "disciplinas_lecionar",
+    "turnos_disponiveis",
+    "auth_user_id"
+   ],
+   "omitirPorPapel": {
+    "P": [
+     "cpf",
+     "rg",
+     "endereco",
+     "data_nascimento"
+    ],
+    "D": [
+     "cpf",
+     "rg",
+     "endereco",
+     "data_nascimento"
+    ]
+   },
+   "filtros": [
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "email",
+     "tipo": "string"
+    }
+   ],
+   "busca": [
+    "nome",
+    "email"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/professores",
+   "regex": "^/professores$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Professor",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/professores/logins",
+   "regex": "^/professores/logins$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Gerar/atualizar logins de professores",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/relatorios/folha",
+   "regex": "^/relatorios/folha$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Folha de pagamento calculada do mês",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/relatorios/progresso-academico",
+   "regex": "^/relatorios/progresso-academico$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Registro de Progresso Acadêmico por turma/disciplina",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/reposicoes",
+   "regex": "^/reposicoes$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Reposição aplicada ao cronograma",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/reposicoes",
+   "tabela": "reposicoes_cronograma",
+   "schema": "ReposicoesCronograma",
+   "colunas": [
+    "id",
+    "user_id",
+    "aula_id",
+    "turma_id",
+    "disciplina_id",
+    "horas",
+    "dias",
+    "turno",
+    "inicio",
+    "itens_antes",
+    "itens_depois",
+    "aplicado_por",
+    "aplicado_em",
+    "desfeita",
+    "desfeita_por",
+    "desfeita_em"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "desfeita",
+     "tipo": "boolean"
+    }
+   ],
+   "ordemPadrao": "id"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/reposicoes",
+   "regex": "^/reposicoes$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Aplicar reposição",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/reposicoes/previa",
+   "regex": "^/reposicoes/previa$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Prévia de reposição",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/turmas",
+   "regex": "^/turmas$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Turma",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/turmas",
+   "tabela": "turmas",
+   "schema": "Turmas",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "ano_letivo",
+    "periodo",
+    "created_at",
+    "updated_at",
+    "status",
+    "curso",
+    "disciplina",
+    "horario",
+    "data_inicio"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "ano_letivo",
+     "tipo": "integer"
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    }
+   ],
+   "busca": [
+    "nome",
+    "curso"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/turmas",
+   "regex": "^/turmas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Turma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/valores-estagio",
+   "regex": "^/valores-estagio$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Valor de estágio por unidade",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/valores-estagio",
+   "tabela": "valores_estagio",
+   "schema": "ValoresEstagio",
+   "colunas": [
+    "id",
+    "user_id",
+    "unidade_hospitalar",
+    "valor_base",
+    "dias_padrao",
+    "valor_vt",
+    "valor_va",
+    "custo_total_calculado",
+    "ativo",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    }
+   ],
+   "busca": [
+    "unidade_hospitalar"
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/valores-estagio",
+   "regex": "^/valores-estagio$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Valor de estágio por unidade",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/valores-hora",
+   "regex": "^/valores-hora$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Listar — Valor hora/aula",
+   "tipo": "lista",
+   "implementado": true,
+   "recurso": "/valores-hora",
+   "tabela": "tabela_valores_hora",
+   "schema": "TabelaValoresHora",
+   "colunas": [
+    "id",
+    "user_id",
+    "categoria",
+    "turno",
+    "valor_hora",
+    "descricao",
+    "ativo",
+    "created_at",
+    "updated_at",
+    "publico",
+    "disciplina_nome"
+   ],
+   "omitirPorPapel": {},
+   "filtros": [
+    {
+     "nome": "publico",
+     "tipo": "string"
+    },
+    {
+     "nome": "categoria",
+     "tipo": "string"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    }
+   ],
+   "ordemPadrao": "created_at"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/valores-hora",
+   "regex": "^/valores-hora$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Criar — Valor hora/aula",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/anotacoes/{id}",
+   "regex": "^/anotacoes/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Anotação pedagógica",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/anotacoes/{id}",
+   "regex": "^/anotacoes/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Anotação pedagógica",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/anotacoes",
+   "tabela": "anotacoes",
+   "schema": "Anotacoes",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "turma_id",
+    "titulo",
+    "conteudo",
+    "tipo",
+    "prioridade",
+    "disciplina",
+    "status_acompanhamento",
+    "observacao_admin",
+    "created_at",
+    "updated_at",
+    "professor_nome"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/anotacoes/{id}",
+   "regex": "^/anotacoes/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Anotação pedagógica",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/auditoria/{id}",
+   "regex": "^/auditoria/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Trilha de auditoria",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/auditoria",
+   "tabela": "audit_trail",
+   "schema": "AuditTrail",
+   "colunas": [
+    "id",
+    "user_id",
+    "usuario_responsavel",
+    "acao",
+    "tabela_afetada",
+    "registro_id",
+    "valor_anterior",
+    "valor_novo",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/aulas/{id}",
+   "regex": "^/aulas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Aula do cronograma mestre",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/aulas/{id}",
+   "regex": "^/aulas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Aula do cronograma mestre",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/aulas",
+   "tabela": "cronograma_mestre",
+   "schema": "CronogramaMestre",
+   "colunas": [
+    "id",
+    "user_id",
+    "turma_id",
+    "disciplina_id",
+    "professor_id",
+    "data_aula",
+    "hora_inicio",
+    "hora_fim",
+    "valor_calculado",
+    "status_aula",
+    "status_financeiro",
+    "aceite_professor",
+    "observacoes",
+    "created_at",
+    "updated_at",
+    "sequencia_disciplina_id",
+    "aceite_por",
+    "aceite_em"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/aulas/{id}",
+   "regex": "^/aulas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Aula do cronograma mestre",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/aulas/{id}/ocorrencia",
+   "regex": "^/aulas/([^/]+?)/ocorrencia$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir ocorrência",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/aulas/{id}/ocorrencia",
+   "regex": "^/aulas/([^/]+?)/ocorrencia$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Editar ocorrência",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/aulas/{id}/ocorrencia",
+   "regex": "^/aulas/([^/]+?)/ocorrencia$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Incluir ocorrência na aula",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/autorizacoes-escolares/{id}",
+   "regex": "^/autorizacoes-escolares/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Signatário escolar (diretora/secretária)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/autorizacoes-escolares/{id}",
+   "regex": "^/autorizacoes-escolares/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Signatário escolar (diretora/secretária)",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/autorizacoes-escolares",
+   "tabela": "autorizacoes_escolares",
+   "schema": "AutorizacoesEscolares",
+   "colunas": [
+    "id",
+    "user_id",
+    "ordem",
+    "nome",
+    "autorizacao",
+    "ano",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/autorizacoes-escolares/{id}",
+   "regex": "^/autorizacoes-escolares/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Signatário escolar (diretora/secretária)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/backlog/{id}",
+   "regex": "^/backlog/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Item de backlog de acompanhamento",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/backlog/{id}",
+   "regex": "^/backlog/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Item de backlog de acompanhamento",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/backlog",
+   "tabela": "backlog_anotacoes",
+   "schema": "BacklogAnotacoes",
+   "colunas": [
+    "id",
+    "user_id",
+    "anotacao_id",
+    "responsavel_tipo",
+    "responsavel_nome",
+    "professor_id",
+    "titulo",
+    "descricao",
+    "status",
+    "prioridade",
+    "lido",
+    "created_at",
+    "updated_at",
+    "quadro"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/backlog/{id}",
+   "regex": "^/backlog/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Item de backlog de acompanhamento",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/cascatas-feriado/{id}",
+   "regex": "^/cascatas-feriado/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Registro de realocação por feriado",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/cascatas-feriado/{id}",
+   "regex": "^/cascatas-feriado/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Registro de realocação por feriado",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/cascatas-feriado",
+   "tabela": "cascade_logs",
+   "schema": "CascadeLogs",
+   "colunas": [
+    "id",
+    "user_id",
+    "feriado_data",
+    "feriado_nome",
+    "total_aulas_realocadas",
+    "detalhes",
+    "aplicado_em",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/catalogo-disciplinas/{id}",
+   "regex": "^/catalogo-disciplinas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Disciplina do catálogo",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/catalogo-disciplinas/{id}",
+   "regex": "^/catalogo-disciplinas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Disciplina do catálogo",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/catalogo-disciplinas",
+   "tabela": "cad_disciplinas",
+   "schema": "CadDisciplinas",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "carga_horaria",
+    "curso",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/catalogo-disciplinas/{id}",
+   "regex": "^/catalogo-disciplinas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Disciplina do catálogo",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/contas-administrativas/{id}",
+   "regex": "^/contas-administrativas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Remover conta administrativa",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/contestacoes/{id}",
+   "regex": "^/contestacoes/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Contestação de pagamento",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/contestacoes",
+   "tabela": "contestacoes",
+   "schema": "Contestacoes",
+   "colunas": [
+    "id",
+    "user_id",
+    "professor_id",
+    "mes_referencia",
+    "descricao",
+    "status",
+    "resposta",
+    "respondido_por",
+    "respondido_em",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/contestacoes/{id}",
+   "regex": "^/contestacoes/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Contestação de pagamento",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/contratos/{id}",
+   "regex": "^/contratos/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Contrato de professor (versão enviada)",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/contratos",
+   "tabela": "contratos_professores",
+   "schema": "ContratosProfessores",
+   "colunas": [
+    "id",
+    "user_id",
+    "professor_id",
+    "disciplina_id",
+    "turma_id",
+    "contrato_numero",
+    "professor_nome",
+    "professor_email",
+    "disciplina_nome",
+    "turma_nome",
+    "periodo_inicio",
+    "periodo_fim",
+    "dias",
+    "ch_total",
+    "ch_diaria",
+    "valor_hora",
+    "valor_total",
+    "status",
+    "erro",
+    "gmail_message_id",
+    "snapshot",
+    "enviado_em",
+    "created_at",
+    "updated_at",
+    "aceite_por",
+    "aceite_em",
+    "substituido_por",
+    "documentos_pdf"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/contratos/{id}/aceite",
+   "regex": "^/contratos/([^/]+?)/aceite$",
+   "papeis": [
+    "P"
+   ],
+   "nivelIa": 0,
+   "confirmacao": "bloqueada",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Aceitar contrato (professor)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/diplomas/{id}",
+   "regex": "^/diplomas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Processo de emissão de diploma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/diplomas/{id}",
+   "regex": "^/diplomas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Processo de emissão de diploma",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/diplomas",
+   "tabela": "diplomas",
+   "schema": "Diplomas",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "student_name",
+    "student_document",
+    "course",
+    "status",
+    "entry_date",
+    "print_date",
+    "signature_deadline",
+    "data_validated",
+    "notification_status",
+    "coren_orientation_sent",
+    "delivery_protocol",
+    "archived",
+    "observacoes",
+    "created_at",
+    "updated_at",
+    "copia_identidade_ok",
+    "doc_entrada_ok",
+    "turma_id",
+    "student_rg",
+    "nome_pai",
+    "nome_mae",
+    "naturalidade_cidade",
+    "naturalidade_uf",
+    "data_nascimento",
+    "instituicao",
+    "ano_letivo",
+    "base_legal",
+    "cidade_emissao",
+    "periodo_estagio_inicio",
+    "periodo_estagio_fim",
+    "componentes",
+    "totais_carga_horaria",
+    "diploma_arquivo_path",
+    "diploma_gerado_em",
+    "diploma_geracao_status",
+    "diploma_geracao_erro",
+    "diploma_pendencias"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/diplomas/{id}",
+   "regex": "^/diplomas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Processo de emissão de diploma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/diplomas/{id}/documento",
+   "regex": "^/diplomas/([^/]+?)/documento$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Baixar diploma DOCX",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/diplomas/{id}/documento",
+   "regex": "^/diplomas/([^/]+?)/documento$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Gerar diploma DOCX",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/diplomas/{id}/solicitacao-documentos",
+   "regex": "^/diplomas/([^/]+?)/solicitacao-documentos$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar solicitação de documentos do diploma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/disciplinas/{id}",
+   "regex": "^/disciplinas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Arquivar — Disciplina da turma (item de sequência)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/disciplinas/{id}",
+   "regex": "^/disciplinas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Disciplina da turma (item de sequência)",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/disciplinas",
+   "tabela": "disciplinas",
+   "schema": "Disciplinas",
+   "colunas": [
+    "id",
+    "user_id",
+    "turma_id",
+    "nome",
+    "turno",
+    "curso",
+    "data_inicio",
+    "data_termino",
+    "carga_horaria_diaria",
+    "carga_horaria_total",
+    "dias_uteis",
+    "dias_subtraidos",
+    "nome_professor",
+    "created_at",
+    "updated_at",
+    "professor_id",
+    "sequencia_ativa"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/disciplinas/{id}",
+   "regex": "^/disciplinas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Disciplina da turma (item de sequência)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/documentos-conteudo/{id}",
+   "regex": "^/documentos-conteudo/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Documento de conteúdo programático",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/documentos-conteudo/{id}",
+   "regex": "^/documentos-conteudo/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Documento de conteúdo programático",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/documentos-conteudo",
+   "tabela": "conteudo_programatico_docs",
+   "schema": "ConteudoProgramaticoDocs",
+   "colunas": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "turma_id",
+    "nome_arquivo",
+    "tipo_arquivo",
+    "tamanho_bytes",
+    "storage_path",
+    "descricao",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/emails/evolucao-pedagogica/estudantes/{id}",
+   "regex": "^/emails/evolucao-pedagogica/estudantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar 'Evolução Pedagógica' a um estudante",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/estagios-alunos/{id}",
+   "regex": "^/estagios-alunos/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Estágio do aluno",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/estagios-alunos/{id}",
+   "regex": "^/estagios-alunos/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Estágio do aluno",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/estagios-alunos",
+   "tabela": "estagios_alunos",
+   "schema": "EstagiosAlunos",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "turma_id",
+    "disciplina",
+    "campo_estagio",
+    "data_inicio",
+    "data_termino",
+    "observacoes",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/estagios-alunos/{id}",
+   "regex": "^/estagios-alunos/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Estágio do aluno",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/estudantes/{id}",
+   "regex": "^/estudantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Estudante",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/estudantes/{id}",
+   "regex": "^/estudantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Estudante",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/estudantes",
+   "tabela": "students",
+   "schema": "Students",
+   "colunas": [
+    "id",
+    "user_id",
+    "matricula",
+    "nome",
+    "data_nascimento",
+    "cpf",
+    "rg",
+    "titulo_eleitoral",
+    "local_nascimento",
+    "estado_nascimento",
+    "nome_pai",
+    "nome_mae",
+    "telefone",
+    "email",
+    "endereco",
+    "data_matricula",
+    "turma_id",
+    "status",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {
+    "P": [
+     "cpf",
+     "rg",
+     "titulo_eleitoral",
+     "endereco"
+    ],
+    "D": [
+     "cpf",
+     "rg",
+     "titulo_eleitoral",
+     "endereco"
+    ]
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/estudantes/{id}",
+   "regex": "^/estudantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Estudante",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/feriados/{id}",
+   "regex": "^/feriados/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Feriado",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/feriados/{id}",
+   "regex": "^/feriados/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Feriado",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/feriados",
+   "tabela": "feriados",
+   "schema": "Feriados",
+   "colunas": [
+    "id",
+    "user_id",
+    "data",
+    "nome",
+    "tipo",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/feriados/{id}",
+   "regex": "^/feriados/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Feriado",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/folhas/{id}",
+   "regex": "^/folhas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Fechamento de folha mensal",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/folhas",
+   "tabela": "folha_fechamento",
+   "schema": "FolhaFechamento",
+   "colunas": [
+    "id",
+    "user_id",
+    "mes_referencia",
+    "status",
+    "fechada_por",
+    "fechada_em",
+    "observacoes",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/folhas/{id}",
+   "regex": "^/folhas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Fechamento de folha mensal",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/informativos/estudantes/{id}.pdf",
+   "regex": "^/informativos/estudantes/([^/]+?)\\.pdf$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Baixar Informativo de Notas (PDF)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/informativos/estudantes/{id}/envio",
+   "regex": "^/informativos/estudantes/([^/]+?)/envio$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar Informativo de Notas",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/logs-preditivos/{id}",
+   "regex": "^/logs-preditivos/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Log de impacto financeiro",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/logs-preditivos",
+   "tabela": "logs_preditivos",
+   "schema": "LogsPreditivos",
+   "colunas": [
+    "id",
+    "user_id",
+    "aula_id",
+    "tipo_alteracao",
+    "custo_adicional",
+    "descricao",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/matriculas-visitantes/{id}",
+   "regex": "^/matriculas-visitantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Matrícula visitante (disciplina em outra turma)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/matriculas-visitantes/{id}",
+   "regex": "^/matriculas-visitantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Matrícula visitante (disciplina em outra turma)",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/matriculas-visitantes",
+   "tabela": "class_guest_enrollments",
+   "schema": "ClassGuestEnrollments",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "class_id",
+    "subject_id",
+    "origin_class_id",
+    "start_date",
+    "end_date",
+    "status",
+    "notes",
+    "created_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/matriculas-visitantes/{id}",
+   "regex": "^/matriculas-visitantes/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Matrícula visitante (disciplina em outra turma)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/medias/{id}",
+   "regex": "^/medias/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Média do aluno na disciplina",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/medias/{id}",
+   "regex": "^/medias/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Média do aluno na disciplina",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/medias",
+   "tabela": "medias_alunos",
+   "schema": "MediasAlunos",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "disciplina_id",
+    "media_parcial",
+    "media_final",
+    "bonus",
+    "situacao",
+    "total_avaliacoes",
+    "avaliacoes_travadas",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/medias/{id}",
+   "regex": "^/medias/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Média do aluno na disciplina",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/notas/{id}",
+   "regex": "^/notas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Nota de avaliação",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/notas/{id}",
+   "regex": "^/notas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Nota de avaliação",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/notas",
+   "tabela": "notas",
+   "schema": "Notas",
+   "colunas": [
+    "id",
+    "user_id",
+    "student_id",
+    "disciplina_id",
+    "numero_avaliacao",
+    "nome_avaliacao",
+    "valor",
+    "bonus",
+    "peso",
+    "is_locked",
+    "notificacao_status",
+    "notificacao_enviada_em",
+    "valor_notificado",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/notas/{id}",
+   "regex": "^/notas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Nota de avaliação",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/notas/{id}/destravar",
+   "regex": "^/notas/([^/]+?)/destravar$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "step-up",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Destravar nota",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/padroes-disciplinas/{id}",
+   "regex": "^/padroes-disciplinas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Padrão de carga por disciplina/turno",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/padroes-disciplinas/{id}",
+   "regex": "^/padroes-disciplinas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Padrão de carga por disciplina/turno",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/padroes-disciplinas",
+   "tabela": "padroes_disciplinas",
+   "schema": "PadroesDisciplinas",
+   "colunas": [
+    "id",
+    "user_id",
+    "turno",
+    "nome",
+    "carga_horaria_total",
+    "carga_horaria_diaria",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/padroes-disciplinas/{id}",
+   "regex": "^/padroes-disciplinas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Padrão de carga por disciplina/turno",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/periodos-letivos/{id}",
+   "regex": "^/periodos-letivos/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Período letivo",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/periodos-letivos/{id}",
+   "regex": "^/periodos-letivos/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Período letivo",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/periodos-letivos",
+   "tabela": "periodos_letivos",
+   "schema": "PeriodosLetivos",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "data_inicio",
+    "data_fim",
+    "ano_letivo",
+    "ativo",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/periodos-letivos/{id}",
+   "regex": "^/periodos-letivos/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Período letivo",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/planos-aula/{id}",
+   "regex": "^/planos-aula/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Plano de aula (conteúdo programático dia a dia)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/planos-aula/{id}",
+   "regex": "^/planos-aula/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Plano de aula (conteúdo programático dia a dia)",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/planos-aula",
+   "tabela": "conteudo_programatico_aulas",
+   "schema": "ConteudoProgramaticoAulas",
+   "colunas": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "turma_id",
+    "disciplina_nome",
+    "data_aula",
+    "topico",
+    "objetivo",
+    "metodologia",
+    "recursos",
+    "tipo_avaliacao",
+    "observacoes",
+    "status",
+    "created_at",
+    "updated_at",
+    "turno"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/planos-aula/{id}",
+   "regex": "^/planos-aula/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Plano de aula (conteúdo programático dia a dia)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/presencas/{id}",
+   "regex": "^/presencas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Registro de presença",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/presencas/{id}",
+   "regex": "^/presencas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Registro de presença",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/presencas",
+   "tabela": "presencas",
+   "schema": "Presencas",
+   "colunas": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "student_id",
+    "data",
+    "status",
+    "justificativa",
+    "created_at",
+    "updated_at",
+    "horario_inicio",
+    "horario_salvamento",
+    "notificacao_enviada",
+    "aula_programatica_id",
+    "conteudo_ministrado",
+    "observacoes_aula"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/presencas/{id}",
+   "regex": "^/presencas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "P",
+    "D"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Registro de presença",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/professores/{id}",
+   "regex": "^/professores/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Professor",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/professores/{id}",
+   "regex": "^/professores/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Professor",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/professores",
+   "tabela": "cad_professores",
+   "schema": "CadProfessores",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "email",
+    "telefone",
+    "valor_hora",
+    "especialidade",
+    "status",
+    "created_at",
+    "updated_at",
+    "rg",
+    "cpf",
+    "data_nascimento",
+    "endereco",
+    "telefone2",
+    "formacao",
+    "indicacao",
+    "funcao",
+    "experiencia",
+    "coren",
+    "disciplinas_lecionar",
+    "turnos_disponiveis",
+    "auth_user_id"
+   ],
+   "omitirPorPapel": {
+    "P": [
+     "cpf",
+     "rg",
+     "endereco",
+     "data_nascimento"
+    ],
+    "D": [
+     "cpf",
+     "rg",
+     "endereco",
+     "data_nascimento"
+    ]
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/professores/{id}",
+   "regex": "^/professores/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Professor",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/professores/{id}/acesso/envio",
+   "regex": "^/professores/([^/]+?)/acesso/envio$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": true,
+   "resumo": "Enviar dados de acesso ao professor",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/reposicoes/{id}",
+   "regex": "^/reposicoes/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Reposição aplicada ao cronograma",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/reposicoes",
+   "tabela": "reposicoes_cronograma",
+   "schema": "ReposicoesCronograma",
+   "colunas": [
+    "id",
+    "user_id",
+    "aula_id",
+    "turma_id",
+    "disciplina_id",
+    "horas",
+    "dias",
+    "turno",
+    "inicio",
+    "itens_antes",
+    "itens_depois",
+    "aplicado_por",
+    "aplicado_em",
+    "desfeita",
+    "desfeita_por",
+    "desfeita_em"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/reposicoes/{id}/desfazer",
+   "regex": "^/reposicoes/([^/]+?)/desfazer$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Desfazer reposição",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/turmas/{id}",
+   "regex": "^/turmas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Turma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/turmas/{id}",
+   "regex": "^/turmas/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Turma",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/turmas",
+   "tabela": "turmas",
+   "schema": "Turmas",
+   "colunas": [
+    "id",
+    "user_id",
+    "nome",
+    "ano_letivo",
+    "periodo",
+    "created_at",
+    "updated_at",
+    "status",
+    "curso",
+    "disciplina",
+    "horario",
+    "data_inicio"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/turmas/{id}",
+   "regex": "^/turmas/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Turma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/turmas/{id}/faltas",
+   "regex": "^/turmas/([^/]+?)/faltas$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Registrar falta de aula da turma",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/turmas/{id}/sequencia",
+   "regex": "^/turmas/([^/]+?)/sequencia$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Estado da sequência de disciplinas",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "PUT",
+   "caminho": "/turmas/{id}/sequencia",
+   "regex": "^/turmas/([^/]+?)/sequencia$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Salvar sequência (transação atômica)",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/valores-estagio/{id}",
+   "regex": "^/valores-estagio/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Valor de estágio por unidade",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/valores-estagio/{id}",
+   "regex": "^/valores-estagio/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Valor de estágio por unidade",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/valores-estagio",
+   "tabela": "valores_estagio",
+   "schema": "ValoresEstagio",
+   "colunas": [
+    "id",
+    "user_id",
+    "unidade_hospitalar",
+    "valor_base",
+    "dias_padrao",
+    "valor_vt",
+    "valor_va",
+    "custo_total_calculado",
+    "ativo",
+    "created_at",
+    "updated_at"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/valores-estagio/{id}",
+   "regex": "^/valores-estagio/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Valor de estágio por unidade",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/valores-hora/{id}",
+   "regex": "^/valores-hora/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 3,
+   "confirmacao": "dupla",
+   "stepUp": true,
+   "idempotencia": false,
+   "resumo": "Excluir — Valor hora/aula",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/valores-hora/{id}",
+   "regex": "^/valores-hora/([^/]+?)$",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "nivelIa": 1,
+   "confirmacao": "nenhuma",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Obter — Valor hora/aula",
+   "tipo": "item",
+   "implementado": true,
+   "recurso": "/valores-hora",
+   "tabela": "tabela_valores_hora",
+   "schema": "TabelaValoresHora",
+   "colunas": [
+    "id",
+    "user_id",
+    "categoria",
+    "turno",
+    "valor_hora",
+    "descricao",
+    "ativo",
+    "created_at",
+    "updated_at",
+    "publico",
+    "disciplina_nome"
+   ],
+   "omitirPorPapel": {}
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/valores-hora/{id}",
+   "regex": "^/valores-hora/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Atualizar parcialmente — Valor hora/aula",
+   "tipo": "outro",
+   "implementado": false
+  },
+  {
+   "metodo": "PATCH",
+   "caminho": "/aceites/{tipo}/{id}",
+   "regex": "^/aceites/([^/]+?)/([^/]+?)$",
+   "papeis": [
+    "M"
+   ],
+   "nivelIa": 2,
+   "confirmacao": "humana",
+   "stepUp": false,
+   "idempotencia": false,
+   "resumo": "Editar aceite (master)",
+   "tipo": "outro",
+   "implementado": false
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+# RabbitMQ local para desenvolvimento e testes.
+#   cp .env.example .env     (e troque as senhas)
+#   docker compose up -d
+#   painel de administração: http://127.0.0.1:15672
+#
+# Escuta só na própria máquina. Em produção use um RabbitMQ gerenciado (ou um cluster), com TLS (amqps://),
+# e filas do tipo "quorum" para não perder mensagens se um servidor cair (isso NÃO foi testado aqui).
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    hostname: diario-rabbitmq        # o RabbitMQ guarda os dados sob o nome da máquina; mantenha fixo
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_ADMIN_USER:?defina RABBITMQ_ADMIN_USER no arquivo .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_ADMIN_PASSWORD:?defina RABBITMQ_ADMIN_PASSWORD no arquivo .env}
+      RABBITMQ_DEFAULT_VHOST: /diario
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+volumes:
+  rabbitmq-data: {}

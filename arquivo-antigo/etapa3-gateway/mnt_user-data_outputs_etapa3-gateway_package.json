@@ -1,0 +1,23 @@
+{
+  "name": "gateway-diario-irma-dulce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gateway /v1 do Diário de Classe Irmã Dulce (etapa 3): leitura.",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "rotas": "python3 gerar_rotas.py ../openapi-v1.json",
+    "rotas:verificar": "python3 gerar_rotas.py ../openapi-v1.json --verificar",
+    "tipos": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\"",
+    "start": "node --experimental-strip-types src/servidor-node.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "jose": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

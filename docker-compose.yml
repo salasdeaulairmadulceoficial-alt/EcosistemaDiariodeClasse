@@ -1,0 +1,66 @@
+# Redis local para desenvolvimento e testes.
+#   cp .env.example .env     (e troque a senha)
+#   docker compose up -d
+#   REDIS_URL=redis://:SUA_SENHA@127.0.0.1:6379
+#
+# Cache e contadores de limite não precisam sobreviver a reinício, então não há gravação em disco.
+# Todas as chaves do gateway têm validade; com "volatile-lru", se a memória encher, o Redis
+# descarta as mais antigas em vez de recusar gravações.
+services:
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?defina REDIS_PASSWORD no arquivo .env}
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - volatile-lru
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:6379:6379"   # só a própria máquina enxerga
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Gateway /v1 (Node). Sobe depois que o Redis estiver saudável.
+  #   docker compose up -d --build
+  gateway:
+    build: ./gateway
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      PORT: "8787"
+      SUPABASE_URL: ${SUPABASE_URL:?defina SUPABASE_URL no arquivo .env}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?defina SUPABASE_PUBLISHABLE_KEY no arquivo .env}
+      STEP_UP_SECRET: ${STEP_UP_SECRET:?defina STEP_UP_SECRET no arquivo .env}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      IA_LIMITE_POR_MIN: ${IA_LIMITE_POR_MIN:-60}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      IA_SESSAO_CHAVE: ${IA_SESSAO_CHAVE:-}
+      # Sem valor de propósito: só é repassada se existir no .env. Vazia, liberaria tudo para a IA.
+      IA_RECURSOS_BLOQUEADOS:
+    ports:
+      - "127.0.0.1:8787:8787"   # só a própria máquina enxerga
+    restart: unless-stopped
+
+  # RPA (Python). Não sobe junto com os outros: roda sob demanda.
+  #   docker compose run --rm rpa
+  # BASE_URL e AUTH_TOKEN vêm de rpa/.env.
+  rpa:
+    build: ./rpa
+    profiles: ["rpa"]
+    env_file:
+      - path: ./rpa/.env
+        required: false
+    restart: "no"

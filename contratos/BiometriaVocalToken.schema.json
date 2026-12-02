@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.irmadulce.example/schemas/BiometriaVocalToken.schema.json",
+  "title": "BiometriaVocalToken",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "voice_auth_token",
+    "expires_in"
+  ],
+  "properties": {
+    "voice_auth_token": {
+      "type": "string",
+      "description": "Token temporário. Só vale junto com um X-Step-Up-Token válido."
+    },
+    "expires_in": {
+      "type": "integer",
+      "format": "int32",
+      "const": 60,
+      "description": "Validade em segundos."
+    }
+  }
+}

@@ -1,0 +1,3401 @@
+{
+ "versaoContrato": "1.2.0",
+ "camposPessoaisOmitidos": [
+  "cpf",
+  "data_nascimento",
+  "endereco",
+  "estado_nascimento",
+  "local_nascimento",
+  "naturalidade_cidade",
+  "naturalidade_uf",
+  "nome_mae",
+  "nome_pai",
+  "rg",
+  "student_rg",
+  "titulo_eleitoral"
+ ],
+ "recursos": [
+  {
+   "nome": "anotacoes",
+   "caminho": "/anotacoes",
+   "titulo": "Anotação pedagógica",
+   "descricao": "Anotação pedagógica",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "titulo",
+     "tipo": "string"
+    },
+    {
+     "nome": "conteudo",
+     "tipo": "string"
+    },
+    {
+     "nome": "tipo",
+     "tipo": "string"
+    },
+    {
+     "nome": "prioridade",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina",
+     "tipo": "string"
+    },
+    {
+     "nome": "status_acompanhamento",
+     "tipo": "string"
+    },
+    {
+     "nome": "observacao_admin",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "professor_nome",
+     "tipo": "string"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "tipo",
+     "tipo": "string"
+    },
+    {
+     "nome": "status_acompanhamento",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "student_id",
+    "turma_id",
+    "titulo",
+    "conteudo",
+    "tipo",
+    "prioridade",
+    "disciplina",
+    "status_acompanhamento",
+    "observacao_admin",
+    "created_at",
+    "updated_at",
+    "professor_nome"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "auditoria",
+   "caminho": "/auditoria",
+   "titulo": "Trilha de auditoria",
+   "descricao": "Trilha de auditoria",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "usuario_responsavel",
+     "tipo": "string"
+    },
+    {
+     "nome": "acao",
+     "tipo": "string"
+    },
+    {
+     "nome": "tabela_afetada",
+     "tipo": "string"
+    },
+    {
+     "nome": "registro_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "valor_anterior",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    },
+    {
+     "nome": "valor_novo",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "tabela_afetada",
+     "tipo": "string"
+    },
+    {
+     "nome": "registro_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "acao",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "usuario_responsavel",
+    "acao",
+    "tabela_afetada",
+    "registro_id",
+    "valor_anterior",
+    "valor_novo",
+    "created_at"
+   ],
+   "busca": null,
+   "intervalo": "created_at",
+   "vigenteEm": false
+  },
+  {
+   "nome": "aulas",
+   "caminho": "/aulas",
+   "titulo": "Aula do cronograma mestre",
+   "descricao": "Aula do cronograma mestre",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "data_aula",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "hora_inicio",
+     "tipo": "string"
+    },
+    {
+     "nome": "hora_fim",
+     "tipo": "string"
+    },
+    {
+     "nome": "valor_calculado",
+     "tipo": "number"
+    },
+    {
+     "nome": "status_aula",
+     "tipo": "string",
+     "valores": [
+      "Agendada",
+      "Confirmada",
+      "Realizada",
+      "Pendente de Reposição",
+      "Cancelada",
+      null
+     ],
+     "descricao": "Alterado somente pelos comandos de ocorrência/falta/reposição."
+    },
+    {
+     "nome": "status_financeiro",
+     "tipo": "string",
+     "valores": [
+      "Pendente",
+      "Bloqueado",
+      "Pago",
+      null
+     ],
+     "descricao": "'Bloqueado' é aplicado automaticamente a aulas com ocorrência; 'Pago' é definitivo."
+    },
+    {
+     "nome": "aceite_professor",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "observacoes",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "sequencia_disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "aceite_por",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "aceite_em",
+     "tipo": "string",
+     "formato": "date-time"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "sequencia_disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status_aula",
+     "tipo": "string"
+    },
+    {
+     "nome": "status_financeiro",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "turma_id",
+    "disciplina_id",
+    "professor_id",
+    "data_aula",
+    "hora_inicio",
+    "hora_fim",
+    "valor_calculado",
+    "status_aula",
+    "status_financeiro",
+    "aceite_professor",
+    "observacoes",
+    "created_at",
+    "updated_at",
+    "sequencia_disciplina_id",
+    "aceite_por",
+    "aceite_em"
+   ],
+   "busca": null,
+   "intervalo": "data_aula",
+   "vigenteEm": false
+  },
+  {
+   "nome": "autorizacoes-escolares",
+   "caminho": "/autorizacoes-escolares",
+   "titulo": "Signatário escolar (diretora/secretária)",
+   "descricao": "Signatário escolar (diretora/secretária)",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "ordem",
+     "tipo": "integer",
+     "valores": [
+      1,
+      2
+     ]
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "autorizacao",
+     "tipo": "string"
+    },
+    {
+     "nome": "ano",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "ordem",
+    "nome",
+    "autorizacao",
+    "ano",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "backlog",
+   "caminho": "/backlog",
+   "titulo": "Item de backlog de acompanhamento",
+   "descricao": "Item de backlog de acompanhamento",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "anotacao_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "responsavel_tipo",
+     "tipo": "string"
+    },
+    {
+     "nome": "responsavel_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "titulo",
+     "tipo": "string"
+    },
+    {
+     "nome": "descricao",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "prioridade",
+     "tipo": "string"
+    },
+    {
+     "nome": "lido",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "quadro",
+     "tipo": "string"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "anotacao_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "quadro",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "anotacao_id",
+    "responsavel_tipo",
+    "responsavel_nome",
+    "professor_id",
+    "titulo",
+    "descricao",
+    "status",
+    "prioridade",
+    "lido",
+    "created_at",
+    "updated_at",
+    "quadro"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "cascatas-feriado",
+   "caminho": "/cascatas-feriado",
+   "titulo": "Registro de realocação por feriado",
+   "descricao": "Registro de realocação por feriado",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "feriado_data",
+     "tipo": "string"
+    },
+    {
+     "nome": "feriado_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "total_aulas_realocadas",
+     "tipo": "integer"
+    },
+    {
+     "nome": "detalhes",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    },
+    {
+     "nome": "aplicado_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "feriado_data",
+    "feriado_nome",
+    "total_aulas_realocadas",
+    "detalhes",
+    "aplicado_em",
+    "created_at"
+   ],
+   "busca": null,
+   "intervalo": "aplicado_em",
+   "vigenteEm": false
+  },
+  {
+   "nome": "catalogo-disciplinas",
+   "caminho": "/catalogo-disciplinas",
+   "titulo": "Disciplina do catálogo",
+   "descricao": "Disciplina do catálogo",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "carga_horaria",
+     "tipo": "integer"
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "curso",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "nome",
+    "carga_horaria",
+    "curso",
+    "created_at"
+   ],
+   "busca": [
+    "nome"
+   ],
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "contestacoes",
+   "caminho": "/contestacoes",
+   "titulo": "Contestação de pagamento",
+   "descricao": "Contestação de pagamento",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "mes_referencia",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "descricao",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "resposta",
+     "tipo": "string"
+    },
+    {
+     "nome": "respondido_por",
+     "tipo": "string"
+    },
+    {
+     "nome": "respondido_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "mes_referencia",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "professor_id",
+    "mes_referencia",
+    "descricao",
+    "status",
+    "resposta",
+    "respondido_por",
+    "respondido_em",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "contratos",
+   "caminho": "/contratos",
+   "titulo": "Contrato de professor (versão enviada)",
+   "descricao": "Contrato de professor (versão enviada)",
+   "papeis": [
+    "M",
+    "A",
+    "P"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "contrato_numero",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_email",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "turma_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "periodo_inicio",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "periodo_fim",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "dias",
+     "tipo": "integer"
+    },
+    {
+     "nome": "ch_total",
+     "tipo": "number"
+    },
+    {
+     "nome": "ch_diaria",
+     "tipo": "number"
+    },
+    {
+     "nome": "valor_hora",
+     "tipo": "number"
+    },
+    {
+     "nome": "valor_total",
+     "tipo": "number"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "preparando",
+      "enviado",
+      "falhou",
+      "aceito",
+      "desatualizado"
+     ]
+    },
+    {
+     "nome": "erro",
+     "tipo": "string"
+    },
+    {
+     "nome": "gmail_message_id",
+     "tipo": "string"
+    },
+    {
+     "nome": "snapshot",
+     "tipo": "string",
+     "descricao": "Cópia imutável dos dados usados no envio (fingerprint de conferência)."
+    },
+    {
+     "nome": "enviado_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "aceite_por",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "aceite_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "substituido_por",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "documentos_pdf",
+     "tipo": "string",
+     "descricao": "Caminhos dos PDFs arquivados exatamente como enviados."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "professor_id",
+    "disciplina_id",
+    "turma_id",
+    "contrato_numero",
+    "professor_nome",
+    "professor_email",
+    "disciplina_nome",
+    "turma_nome",
+    "periodo_inicio",
+    "periodo_fim",
+    "dias",
+    "ch_total",
+    "ch_diaria",
+    "valor_hora",
+    "valor_total",
+    "status",
+    "erro",
+    "gmail_message_id",
+    "snapshot",
+    "enviado_em",
+    "created_at",
+    "updated_at",
+    "aceite_por",
+    "aceite_em",
+    "substituido_por",
+    "documentos_pdf"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "diplomas",
+   "caminho": "/diplomas",
+   "titulo": "Processo de emissão de diploma",
+   "descricao": "Processo de emissão de diploma",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "student_name",
+     "tipo": "string"
+    },
+    {
+     "nome": "student_document",
+     "tipo": "string"
+    },
+    {
+     "nome": "course",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "entry",
+      "validation",
+      "printing",
+      "signature",
+      "notification",
+      "delivery"
+     ]
+    },
+    {
+     "nome": "entry_date",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "print_date",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "signature_deadline",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "data_validated",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "notification_status",
+     "tipo": "string"
+    },
+    {
+     "nome": "coren_orientation_sent",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "delivery_protocol",
+     "tipo": "string"
+    },
+    {
+     "nome": "archived",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "observacoes",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "copia_identidade_ok",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "doc_entrada_ok",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "instituicao",
+     "tipo": "string"
+    },
+    {
+     "nome": "ano_letivo",
+     "tipo": "string"
+    },
+    {
+     "nome": "base_legal",
+     "tipo": "string"
+    },
+    {
+     "nome": "cidade_emissao",
+     "tipo": "string"
+    },
+    {
+     "nome": "periodo_estagio_inicio",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "periodo_estagio_fim",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "componentes",
+     "tipo": "string",
+     "descricao": "Lista de componentes curriculares com notas/cargas por bloco (Teoria, Prática, Estágio)."
+    },
+    {
+     "nome": "totais_carga_horaria",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    },
+    {
+     "nome": "diploma_arquivo_path",
+     "tipo": "string"
+    },
+    {
+     "nome": "diploma_gerado_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "diploma_geracao_status",
+     "tipo": "string",
+     "valores": [
+      "gerado",
+      "erro",
+      "nao_tecnico",
+      null
+     ]
+    },
+    {
+     "nome": "diploma_geracao_erro",
+     "tipo": "string"
+    },
+    {
+     "nome": "diploma_pendencias",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "archived",
+     "tipo": "boolean"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "student_id",
+    "student_name",
+    "student_document",
+    "course",
+    "status",
+    "entry_date",
+    "print_date",
+    "signature_deadline",
+    "data_validated",
+    "notification_status",
+    "coren_orientation_sent",
+    "delivery_protocol",
+    "archived",
+    "observacoes",
+    "created_at",
+    "updated_at",
+    "copia_identidade_ok",
+    "doc_entrada_ok",
+    "turma_id",
+    "instituicao",
+    "ano_letivo",
+    "base_legal",
+    "cidade_emissao",
+    "periodo_estagio_inicio",
+    "periodo_estagio_fim",
+    "componentes",
+    "totais_carga_horaria",
+    "diploma_arquivo_path",
+    "diploma_gerado_em",
+    "diploma_geracao_status",
+    "diploma_geracao_erro",
+    "diploma_pendencias"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "disciplinas",
+   "caminho": "/disciplinas",
+   "titulo": "Disciplina da turma (item de sequência)",
+   "descricao": "Disciplina da turma (item de sequência)",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string",
+     "valores": [
+      "Matutino",
+      "Vespertino",
+      "Noturno"
+     ]
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    },
+    {
+     "nome": "data_inicio",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "data_termino",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "carga_horaria_diaria",
+     "tipo": "integer"
+    },
+    {
+     "nome": "carga_horaria_total",
+     "tipo": "integer"
+    },
+    {
+     "nome": "dias_uteis",
+     "tipo": "integer"
+    },
+    {
+     "nome": "dias_subtraidos",
+     "tipo": "integer"
+    },
+    {
+     "nome": "nome_professor",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "sequencia_ativa",
+     "tipo": "boolean",
+     "descricao": "Gerido por PUT /turmas/{id}/sequencia. Itens removidos são arquivados (false), nunca apagados."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    },
+    {
+     "nome": "professor_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "sequencia_ativa",
+     "tipo": "boolean"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "turma_id",
+    "nome",
+    "turno",
+    "curso",
+    "data_inicio",
+    "data_termino",
+    "carga_horaria_diaria",
+    "carga_horaria_total",
+    "dias_uteis",
+    "dias_subtraidos",
+    "nome_professor",
+    "created_at",
+    "updated_at",
+    "professor_id",
+    "sequencia_ativa"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": true
+  },
+  {
+   "nome": "documentos-conteudo",
+   "caminho": "/documentos-conteudo",
+   "titulo": "Documento de conteúdo programático",
+   "descricao": "Documento de conteúdo programático",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "nome_arquivo",
+     "tipo": "string"
+    },
+    {
+     "nome": "tipo_arquivo",
+     "tipo": "string"
+    },
+    {
+     "nome": "tamanho_bytes",
+     "tipo": "integer"
+    },
+    {
+     "nome": "storage_path",
+     "tipo": "string"
+    },
+    {
+     "nome": "descricao",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "turma_id",
+    "nome_arquivo",
+    "tipo_arquivo",
+    "tamanho_bytes",
+    "storage_path",
+    "descricao",
+    "created_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "estagios-alunos",
+   "caminho": "/estagios-alunos",
+   "titulo": "Estágio do aluno",
+   "descricao": "Estágio do aluno",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina",
+     "tipo": "string"
+    },
+    {
+     "nome": "campo_estagio",
+     "tipo": "string"
+    },
+    {
+     "nome": "data_inicio",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "data_termino",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "observacoes",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "student_id",
+    "turma_id",
+    "disciplina",
+    "campo_estagio",
+    "data_inicio",
+    "data_termino",
+    "observacoes",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "estudantes",
+   "caminho": "/estudantes",
+   "titulo": "Estudante",
+   "descricao": "Estudante",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "matricula",
+     "tipo": "string"
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "telefone",
+     "tipo": "string"
+    },
+    {
+     "nome": "email",
+     "tipo": "string"
+    },
+    {
+     "nome": "data_matricula",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "Ativo",
+      "Inativo",
+      "Trancado",
+      "Concluído",
+      "Transferido",
+      null
+     ]
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "matricula",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "matricula",
+    "nome",
+    "telefone",
+    "email",
+    "data_matricula",
+    "turma_id",
+    "status",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": [
+    "nome",
+    "matricula"
+   ],
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "feriados",
+   "caminho": "/feriados",
+   "titulo": "Feriado",
+   "descricao": "Feriado",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "data",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "tipo",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "tipo",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "data",
+    "nome",
+    "tipo",
+    "created_at"
+   ],
+   "busca": null,
+   "intervalo": "data",
+   "vigenteEm": false
+  },
+  {
+   "nome": "folhas",
+   "caminho": "/folhas",
+   "titulo": "Fechamento de folha mensal",
+   "descricao": "Fechamento de folha mensal",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "mes_referencia",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "aberta",
+      "fechada"
+     ]
+    },
+    {
+     "nome": "fechada_por",
+     "tipo": "string"
+    },
+    {
+     "nome": "fechada_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "observacoes",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "mes_referencia",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "mes_referencia",
+    "status",
+    "fechada_por",
+    "fechada_em",
+    "observacoes",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "logs-preditivos",
+   "caminho": "/logs-preditivos",
+   "titulo": "Log de impacto financeiro",
+   "descricao": "Log de impacto financeiro",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "aula_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "tipo_alteracao",
+     "tipo": "string"
+    },
+    {
+     "nome": "custo_adicional",
+     "tipo": "number"
+    },
+    {
+     "nome": "descricao",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "aula_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "tipo_alteracao",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "aula_id",
+    "tipo_alteracao",
+    "custo_adicional",
+    "descricao",
+    "created_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "matriculas-visitantes",
+   "caminho": "/matriculas-visitantes",
+   "titulo": "Matrícula visitante (disciplina em outra turma)",
+   "descricao": "Matrícula visitante (disciplina em outra turma)",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "class_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "subject_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "origin_class_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "start_date",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "end_date",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "ativo",
+      "concluido",
+      "cancelado"
+     ]
+    },
+    {
+     "nome": "notes",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "class_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "subject_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "student_id",
+    "class_id",
+    "subject_id",
+    "origin_class_id",
+    "start_date",
+    "end_date",
+    "status",
+    "notes",
+    "created_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "medias",
+   "caminho": "/medias",
+   "titulo": "Média do aluno na disciplina",
+   "descricao": "Média do aluno na disciplina",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "media_parcial",
+     "tipo": "number"
+    },
+    {
+     "nome": "media_final",
+     "tipo": "number"
+    },
+    {
+     "nome": "bonus",
+     "tipo": "number"
+    },
+    {
+     "nome": "situacao",
+     "tipo": "string",
+     "valores": [
+      "Aprovado",
+      "Prova final",
+      "Mantido na disciplina",
+      "Aguardando lançamento",
+      "Em Andamento",
+      "Recuperação",
+      null
+     ],
+     "descricao": "Regra: >= 6,0 Aprovado; 5,0–5,9 Prova final; < 5,0 Mantido na disciplina. 'Recuperação' e 'Em Andamento' são valores legados somente leitura."
+    },
+    {
+     "nome": "total_avaliacoes",
+     "tipo": "integer"
+    },
+    {
+     "nome": "avaliacoes_travadas",
+     "tipo": "integer"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "situacao",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "student_id",
+    "disciplina_id",
+    "media_parcial",
+    "media_final",
+    "bonus",
+    "situacao",
+    "total_avaliacoes",
+    "avaliacoes_travadas",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "notas",
+   "caminho": "/notas",
+   "titulo": "Nota de avaliação",
+   "descricao": "Nota de avaliação",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "numero_avaliacao",
+     "tipo": "integer"
+    },
+    {
+     "nome": "nome_avaliacao",
+     "tipo": "string"
+    },
+    {
+     "nome": "valor",
+     "tipo": "number"
+    },
+    {
+     "nome": "bonus",
+     "tipo": "number"
+    },
+    {
+     "nome": "peso",
+     "tipo": "number"
+    },
+    {
+     "nome": "is_locked",
+     "tipo": "boolean",
+     "descricao": "Travamento automático após lançamento; destravar exige POST /notas/{id}/destravar (master + step-up)."
+    },
+    {
+     "nome": "notificacao_status",
+     "tipo": "string"
+    },
+    {
+     "nome": "notificacao_enviada_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "valor_notificado",
+     "tipo": "number"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "numero_avaliacao",
+     "tipo": "integer"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "student_id",
+    "disciplina_id",
+    "numero_avaliacao",
+    "nome_avaliacao",
+    "valor",
+    "bonus",
+    "peso",
+    "is_locked",
+    "notificacao_status",
+    "notificacao_enviada_em",
+    "valor_notificado",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "padroes-disciplinas",
+   "caminho": "/padroes-disciplinas",
+   "titulo": "Padrão de carga por disciplina/turno",
+   "descricao": "Padrão de carga por disciplina/turno",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "turno",
+     "tipo": "string",
+     "valores": [
+      "Matutino",
+      "Vespertino",
+      "Noturno",
+      "Intermediário"
+     ]
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "carga_horaria_total",
+     "tipo": "integer"
+    },
+    {
+     "nome": "carga_horaria_diaria",
+     "tipo": "integer"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "turno",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "turno",
+    "nome",
+    "carga_horaria_total",
+    "carga_horaria_diaria",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": [
+    "nome"
+   ],
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "periodos-letivos",
+   "caminho": "/periodos-letivos",
+   "titulo": "Período letivo",
+   "descricao": "Período letivo",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "data_inicio",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "data_fim",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "ano_letivo",
+     "tipo": "integer"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "ano_letivo",
+     "tipo": "integer"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "nome",
+    "data_inicio",
+    "data_fim",
+    "ano_letivo",
+    "ativo",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "planos-aula",
+   "caminho": "/planos-aula",
+   "titulo": "Plano de aula (conteúdo programático dia a dia)",
+   "descricao": "Plano de aula (conteúdo programático dia a dia)",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "data_aula",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "topico",
+     "tipo": "string"
+    },
+    {
+     "nome": "objetivo",
+     "tipo": "string"
+    },
+    {
+     "nome": "metodologia",
+     "tipo": "string"
+    },
+    {
+     "nome": "recursos",
+     "tipo": "string"
+    },
+    {
+     "nome": "tipo_avaliacao",
+     "tipo": "string",
+     "valores": [
+      "aula",
+      "revisao",
+      "avaliacao"
+     ]
+    },
+    {
+     "nome": "observacoes",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "turno",
+     "tipo": "string",
+     "valores": [
+      "Matutino",
+      "Vespertino",
+      "Noturno",
+      "Intermediário",
+      null
+     ]
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "turma_id",
+    "disciplina_nome",
+    "data_aula",
+    "topico",
+    "objetivo",
+    "metodologia",
+    "recursos",
+    "tipo_avaliacao",
+    "observacoes",
+    "status",
+    "created_at",
+    "updated_at",
+    "turno"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "presencas",
+   "caminho": "/presencas",
+   "titulo": "Registro de presença",
+   "descricao": "Registro de presença",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "data",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "presente",
+      "ausente",
+      "atrasado",
+      "justificado"
+     ]
+    },
+    {
+     "nome": "justificativa",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "horario_inicio",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "horario_salvamento",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "notificacao_enviada",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "aula_programatica_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "conteudo_ministrado",
+     "tipo": "string"
+    },
+    {
+     "nome": "observacoes_aula",
+     "tipo": "string"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "student_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "data",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "status",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "disciplina_id",
+    "student_id",
+    "data",
+    "status",
+    "justificativa",
+    "created_at",
+    "updated_at",
+    "horario_inicio",
+    "horario_salvamento",
+    "notificacao_enviada",
+    "aula_programatica_id",
+    "conteudo_ministrado",
+    "observacoes_aula"
+   ],
+   "busca": null,
+   "intervalo": "data",
+   "vigenteEm": false
+  },
+  {
+   "nome": "professores",
+   "caminho": "/professores",
+   "titulo": "Professor",
+   "descricao": "Professor",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "email",
+     "tipo": "string"
+    },
+    {
+     "nome": "telefone",
+     "tipo": "string"
+    },
+    {
+     "nome": "valor_hora",
+     "tipo": "number"
+    },
+    {
+     "nome": "especialidade",
+     "tipo": "string"
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "Ativo",
+      "Inativo",
+      null
+     ]
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "telefone2",
+     "tipo": "string"
+    },
+    {
+     "nome": "formacao",
+     "tipo": "string"
+    },
+    {
+     "nome": "indicacao",
+     "tipo": "string"
+    },
+    {
+     "nome": "funcao",
+     "tipo": "string"
+    },
+    {
+     "nome": "experiencia",
+     "tipo": "string"
+    },
+    {
+     "nome": "coren",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplinas_lecionar",
+     "tipo": "string"
+    },
+    {
+     "nome": "turnos_disponiveis",
+     "tipo": "string"
+    },
+    {
+     "nome": "auth_user_id",
+     "tipo": "string",
+     "formato": "uuid"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "email",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "nome",
+    "email",
+    "telefone",
+    "valor_hora",
+    "especialidade",
+    "status",
+    "created_at",
+    "updated_at",
+    "telefone2",
+    "formacao",
+    "indicacao",
+    "funcao",
+    "experiencia",
+    "coren",
+    "disciplinas_lecionar",
+    "turnos_disponiveis",
+    "auth_user_id"
+   ],
+   "busca": [
+    "nome",
+    "email"
+   ],
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "reposicoes",
+   "caminho": "/reposicoes",
+   "titulo": "Reposição aplicada ao cronograma",
+   "descricao": "Reposição aplicada ao cronograma",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "aula_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "horas",
+     "tipo": "number"
+    },
+    {
+     "nome": "dias",
+     "tipo": "integer"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "inicio",
+     "tipo": "string",
+     "formato": "date"
+    },
+    {
+     "nome": "itens_antes",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    },
+    {
+     "nome": "itens_depois",
+     "tipo": "string",
+     "descricao": "JSON livre"
+    },
+    {
+     "nome": "aplicado_por",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "aplicado_em",
+     "tipo": "string",
+     "formato": "date-time"
+    },
+    {
+     "nome": "desfeita",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "desfeita_por",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "desfeita_em",
+     "tipo": "string",
+     "formato": "date-time"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "turma_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "disciplina_id",
+     "tipo": "string",
+     "formato": "uuid"
+    },
+    {
+     "nome": "desfeita",
+     "tipo": "boolean"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "aula_id",
+    "turma_id",
+    "disciplina_id",
+    "horas",
+    "dias",
+    "turno",
+    "inicio",
+    "itens_antes",
+    "itens_depois",
+    "aplicado_por",
+    "aplicado_em",
+    "desfeita",
+    "desfeita_por",
+    "desfeita_em"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "turmas",
+   "caminho": "/turmas",
+   "titulo": "Turma",
+   "descricao": "Turma",
+   "papeis": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "papeisPorId": [
+    "M",
+    "A",
+    "P",
+    "D"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "ano_letivo",
+     "tipo": "integer"
+    },
+    {
+     "nome": "periodo",
+     "tipo": "string"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "status",
+     "tipo": "string",
+     "valores": [
+      "Ativa",
+      "Inativa",
+      "Aguardando",
+      null
+     ]
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina",
+     "tipo": "string"
+    },
+    {
+     "nome": "horario",
+     "tipo": "string"
+    },
+    {
+     "nome": "data_inicio",
+     "tipo": "string",
+     "formato": "date"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "status",
+     "tipo": "string"
+    },
+    {
+     "nome": "ano_letivo",
+     "tipo": "integer"
+    },
+    {
+     "nome": "curso",
+     "tipo": "string"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "nome",
+    "ano_letivo",
+    "periodo",
+    "created_at",
+    "updated_at",
+    "status",
+    "curso",
+    "disciplina",
+    "horario",
+    "data_inicio"
+   ],
+   "busca": [
+    "nome",
+    "curso"
+   ],
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "valores-estagio",
+   "caminho": "/valores-estagio",
+   "titulo": "Valor de estágio por unidade",
+   "descricao": "Valor de estágio por unidade",
+   "papeis": [
+    "M"
+   ],
+   "papeisPorId": [
+    "M"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "unidade_hospitalar",
+     "tipo": "string"
+    },
+    {
+     "nome": "valor_base",
+     "tipo": "number"
+    },
+    {
+     "nome": "dias_padrao",
+     "tipo": "integer"
+    },
+    {
+     "nome": "valor_vt",
+     "tipo": "number"
+    },
+    {
+     "nome": "valor_va",
+     "tipo": "number"
+    },
+    {
+     "nome": "custo_total_calculado",
+     "tipo": "number"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "unidade_hospitalar",
+    "valor_base",
+    "dias_padrao",
+    "valor_vt",
+    "valor_va",
+    "custo_total_calculado",
+    "ativo",
+    "created_at",
+    "updated_at"
+   ],
+   "busca": [
+    "unidade_hospitalar"
+   ],
+   "intervalo": null,
+   "vigenteEm": false
+  },
+  {
+   "nome": "valores-hora",
+   "caminho": "/valores-hora",
+   "titulo": "Valor hora/aula",
+   "descricao": "Valor hora/aula",
+   "papeis": [
+    "M",
+    "A"
+   ],
+   "papeisPorId": [
+    "M",
+    "A"
+   ],
+   "campos": [
+    {
+     "nome": "id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Identificador imutável (UUID v4)."
+    },
+    {
+     "nome": "user_id",
+     "tipo": "string",
+     "formato": "uuid",
+     "descricao": "Titular (tenant) dono do registro. Definido pelo servidor a partir de titular_efetivo(); nunca aceito no payload."
+    },
+    {
+     "nome": "categoria",
+     "tipo": "string",
+     "valores": [
+      "Técnico",
+      "Profissionalizante",
+      "Capacitação"
+     ]
+    },
+    {
+     "nome": "turno",
+     "tipo": "string",
+     "valores": [
+      "Diurno",
+      "Noturno",
+      "Sábado"
+     ]
+    },
+    {
+     "nome": "valor_hora",
+     "tipo": "number"
+    },
+    {
+     "nome": "descricao",
+     "tipo": "string"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    },
+    {
+     "nome": "created_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo de criação (UTC, servidor)."
+    },
+    {
+     "nome": "updated_at",
+     "tipo": "string",
+     "formato": "date-time",
+     "descricao": "Carimbo da última alteração (UTC, servidor). Usado como ETag."
+    },
+    {
+     "nome": "publico",
+     "tipo": "string",
+     "valores": [
+      "Professor",
+      "Supervisor"
+     ]
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    }
+   ],
+   "filtros": [
+    {
+     "nome": "publico",
+     "tipo": "string"
+    },
+    {
+     "nome": "categoria",
+     "tipo": "string"
+    },
+    {
+     "nome": "turno",
+     "tipo": "string"
+    },
+    {
+     "nome": "disciplina_nome",
+     "tipo": "string"
+    },
+    {
+     "nome": "ativo",
+     "tipo": "boolean"
+    }
+   ],
+   "ordenaveis": [
+    "id",
+    "user_id",
+    "categoria",
+    "turno",
+    "valor_hora",
+    "descricao",
+    "ativo",
+    "created_at",
+    "updated_at",
+    "publico",
+    "disciplina_nome"
+   ],
+   "busca": null,
+   "intervalo": null,
+   "vigenteEm": false
+  }
+ ]
+}
