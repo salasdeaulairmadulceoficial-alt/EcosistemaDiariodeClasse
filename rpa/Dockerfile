@@ -31,10 +31,11 @@ COPY --from=build /opt/venv /opt/venv
 COPY config ./config
 COPY modulos ./modulos
 COPY utils ./utils
+COPY servidor.py ./servidor.py
 
 USER rpa
 
 # BASE_URL e AUTH_TOKEN entram por variavel de ambiente (docker run --env-file .env ou docker-compose).
 # Em hospedagem, configure-as no painel; nunca dentro da imagem.
 # O processo deve sair com codigo diferente de zero em caso de falha, para a plataforma sinalizar o erro.
-CMD ["python", "-m", "modulos.M1.modulo1"]
+CMD ["python", "servidor.py"]
