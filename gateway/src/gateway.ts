@@ -99,7 +99,17 @@ export function criarGateway(deps: Dependencias): (req: Request) => Promise<Resp
         if (g && g.ate > agora()) return g.ctx;
       }
     }
-    const ctx = await deps.fonte.contexto(token);
+    // auth.me: consulta ao banco quem é o usuário e qual o papel dele.
+    // Só um "não" explícito do banco (resposta vazia) vira 403 SEM_ACESSO.
+    // Falha ao consultar (404 por função ausente, rede, erro 5xx) NUNCA vira "sem acesso":
+    // vira 503, com o motivo no log, e nada é guardado no cache.
+    let ctx: Contexto | null;
+    try {
+      ctx = await deps.fonte.contexto(token);
+    } catch (e) {
+      deps.log?.({ nivel: "erro", evento: "auth_me_falhou", sub, erro: e instanceof Error ? e.message : String(e) });
+      throw new ErroHttp(503, "SERVICO_INDISPONIVEL", "Não foi possível confirmar seu acesso agora. Tente de novo em instantes.", { "Retry-After": "5" });
+    }
     if (!ctx) throw new ErroHttp(403, "SEM_ACESSO", "Este usuário não tem acesso liberado ao sistema.");
     if (ttl > 0) {
       if (cache) {
