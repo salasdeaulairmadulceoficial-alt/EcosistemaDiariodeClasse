@@ -1,5 +1,5 @@
 # Redis local para desenvolvimento e testes.
-#   cp .env.example .env     (e troque a senha)
+#   cp .env.example .env     (e troque a senha: só letras e números, ex.: openssl rand -hex 24)
 #   docker compose up -d
 #   REDIS_URL=redis://:SUA_SENHA@127.0.0.1:6379
 #
@@ -36,6 +36,8 @@ services:
   #   docker compose up -d --build
   gateway:
     build: ./gateway
+    init: true                  # processo de init: repassa sinais e recolhe processos filhos
+    stop_grace_period: 15s      # o servidor encerra em até 10 s; sobra margem antes do kill
     depends_on:
       redis:
         condition: service_healthy
@@ -44,15 +46,27 @@ services:
       SUPABASE_URL: ${SUPABASE_URL:?defina SUPABASE_URL no arquivo .env}
       SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?defina SUPABASE_PUBLISHABLE_KEY no arquivo .env}
       STEP_UP_SECRET: ${STEP_UP_SECRET:?defina STEP_UP_SECRET no arquivo .env}
+      # A senha entra na URL: por isso REDIS_PASSWORD deve ter só letras e números.
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      REDIS_OBRIGATORIO: ${REDIS_OBRIGATORIO:-true}
       IA_LIMITE_POR_MIN: ${IA_LIMITE_POR_MIN:-60}
+      MAX_CORPO_BYTES: ${MAX_CORPO_BYTES:-65536}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       IA_SESSAO_CHAVE: ${IA_SESSAO_CHAVE:-}
-      # Sem valor de propósito: só é repassada se existir no .env. Vazia, liberaria tudo para a IA.
+      # Sem valor de propósito: só é repassada se existir no .env.
+      # Ausente ou vazia = padrão seguro (financeiro, auditoria e texto livre bloqueados).
+      # Para liberar tudo para a IA, escreva exatamente: IA_RECURSOS_BLOQUEADOS=nenhum
       IA_RECURSOS_BLOQUEADOS:
     ports:
       - "127.0.0.1:8787:8787"   # só a própria máquina enxerga
     restart: unless-stopped
+    # O gateway não tem curl; o Node da própria imagem faz a checagem. /healthz não depende do Redis.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
   # RPA (Python). Não sobe junto com os outros: roda sob demanda.
   #   docker compose run --rm rpa
