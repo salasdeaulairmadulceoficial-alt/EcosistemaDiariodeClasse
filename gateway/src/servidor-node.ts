@@ -28,6 +28,7 @@ import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { criarCacheMemoria } from "./cache.ts";
 import { criarCacheRedis } from "./cache-redis.ts";
 import { criarFonteSupabase } from "./dados-supabase.ts";
+import { agenteDoAmbiente, comAgente } from "./agente-http.ts";
 import { recursosBloqueadosDoAmbiente } from "./ia-politica.ts";
 import { chaveDeBase64, criarArmazemMemoria, criarArmazemRedis, criarServicoSessoesIa } from "./ia-sessoes.ts";
 import { criarGateway } from "./gateway.ts";
@@ -328,7 +329,16 @@ if (process.argv[1]?.endsWith("servidor-node.ts")) {
     process.exit(1);
   }
 
-  const { gateway, cache, encerrar: encerrarRedis } = await montarGatewayDoAmbiente();
+  const { gateway: gatewayBase, cache, encerrar: encerrarRedis } = await montarGatewayDoAmbiente();
+  // Agente da "Minha IA" (Nemotron). Sem NVIDIA_API_KEY fica desligado; o resto do gateway não muda.
+  const agente = agenteDoAmbiente(process.env);
+  console.log(JSON.stringify({ evento: "agente", situacao: agente ? `ligado (modelo ${agente.modelo})` : "DESLIGADO: defina NVIDIA_API_KEY para ligar" }));
+  const gateway = comAgente({
+    gateway: gatewayBase,
+    ...(agente ? { agente } : {}),
+    limitador: criarLimitador({ limite: agente?.limitePorMin ?? 10 }),
+    log: (r) => console.log(JSON.stringify(r)),
+  });
   const porta = Number(process.env.PORT ?? 8787);
   const { servidor, encerrar: encerrarHttp } = criarServidorHttp({
     gateway,
