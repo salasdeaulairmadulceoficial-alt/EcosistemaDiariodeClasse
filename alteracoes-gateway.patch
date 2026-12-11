@@ -1,0 +1,87 @@
+diff --git a/gateway/src/gateway.ts b/gateway/src/gateway.ts
+index 1114601..eafd9be 100644
+--- a/gateway/src/gateway.ts
++++ b/gateway/src/gateway.ts
+@@ -3,6 +3,7 @@
+ //   rota existe? -> quem chama (usuário ou sessão da IA)? -> limite de taxa -> nível (só IA)
+ //   -> contexto do usuário -> papel permitido? -> step-up (se exige) -> operação ligada? -> executa.
+ 
++import { decodeJwt } from "jose";
+ import { createHash, randomUUID } from "node:crypto";
+ import { codificarCursor, ehUuid, montarItem, montarLista } from "./consulta.ts";
+ import { ehTokenIa, ErroSessaoIa } from "./ia-sessoes.ts";
+@@ -65,6 +66,25 @@ interface Resultado {
+   cache?: "HIT" | "MISS";
+ }
+ 
++/**
++ * Por que o login foi recusado, sem expor o token. Códigos da biblioteca jose, por exemplo:
++ * ERR_JWT_CLAIM_VALIDATION_FAILED (claim "iss" = projeto errado; "aud" = público errado), ERR_JWT_EXPIRED,
++ * ERR_JWS_SIGNATURE_VERIFICATION_FAILED (chave ou segredo errado), ERR_JWKS_NO_MATCHING_KEY.
++ * Quando o problema é o "iss", registra também o emissor que veio no token (é um endereço público do projeto).
++ */
++export function motivoDoLoginRecusado(token: string, e: unknown): Record<string, unknown> {
++  const x = (e ?? {}) as { code?: unknown; name?: unknown; claim?: unknown };
++  const r: Record<string, unknown> = { motivo: typeof x.code === "string" ? x.code : typeof x.name === "string" ? x.name : "desconhecido" };
++  if (typeof x.claim === "string") r.claim = x.claim;
++  if (x.claim === "iss") {
++    try {
++      const iss = decodeJwt(token).iss;
++      if (typeof iss === "string") r.iss_do_token = iss.slice(0, 200);
++    } catch { /* token ilegível: segue sem o emissor */ }
++  }
++  return r;
++}
++
+ export function criarGateway(deps: Dependencias): (req: Request) => Promise<Response> {
+   const rotas = compilarRotas(deps.rotas);
+   const prefixo = deps.prefixo ?? "/v1";
+@@ -276,7 +296,9 @@ export function criarGateway(deps: Dependencias): (req: Request) => Promise<Resp
+       } else {
+         try {
+           claims = await deps.verificarJwt(token);
+-        } catch {
++        } catch (e) {
++          // Só o MOTIVO vai para o log (nunca o token). Sem isto, "401 Token inválido" não dizia por quê.
++          deps.log?.({ nivel: "aviso", evento: "login_recusado", rid, ...motivoDoLoginRecusado(token, e) });
+           throw new ErroHttp(401, "NAO_AUTENTICADO", "Token inválido ou vencido.", { "WWW-Authenticate": 'Bearer error="invalid_token"' });
+         }
+         sub = claims.sub;
+diff --git a/gateway/src/servidor-node.ts b/gateway/src/servidor-node.ts
+index 924275a..17f13fd 100644
+--- a/gateway/src/servidor-node.ts
++++ b/gateway/src/servidor-node.ts
+@@ -28,6 +28,7 @@ import type { IncomingMessage, Server, ServerResponse } from "node:http";
+ import { criarCacheMemoria } from "./cache.ts";
+ import { criarCacheRedis } from "./cache-redis.ts";
+ import { criarFonteSupabase } from "./dados-supabase.ts";
++import { agenteDoAmbiente, comAgente } from "./agente-http.ts";
+ import { recursosBloqueadosDoAmbiente } from "./ia-politica.ts";
+ import { chaveDeBase64, criarArmazemMemoria, criarArmazemRedis, criarServicoSessoesIa } from "./ia-sessoes.ts";
+ import { criarGateway } from "./gateway.ts";
+@@ -101,6 +102,7 @@ export async function montarGatewayDoAmbiente(prefixo = "/v1") {
+   const url = exigir("SUPABASE_URL").replace(/\/$/, "");
+   const issuer = `${url}/auth/v1`;
+   const segredo = process.env.SUPABASE_JWT_SECRET;
++  log({ evento: "jwt", issuer_esperado: issuer, verificacao: segredo ? "segredo HS256 (SUPABASE_JWT_SECRET)" : "chaves públicas (JWKS)" });
+ 
+   let cache = criarCacheMemoria();
+   let limitador = criarLimitador();
+@@ -328,7 +330,16 @@ if (process.argv[1]?.endsWith("servidor-node.ts")) {
+     process.exit(1);
+   }
+ 
+-  const { gateway, cache, encerrar: encerrarRedis } = await montarGatewayDoAmbiente();
++  const { gateway: gatewayBase, cache, encerrar: encerrarRedis } = await montarGatewayDoAmbiente();
++  // Agente da "Minha IA" (Nemotron). Sem NVIDIA_API_KEY fica desligado; o resto do gateway não muda.
++  const agente = agenteDoAmbiente(process.env);
++  console.log(JSON.stringify({ evento: "agente", situacao: agente ? `ligado (modelo ${agente.modelo})` : "DESLIGADO: defina NVIDIA_API_KEY para ligar" }));
++  const gateway = comAgente({
++    gateway: gatewayBase,
++    ...(agente ? { agente } : {}),
++    limitador: criarLimitador({ limite: agente?.limitePorMin ?? 10 }),
++    log: (r) => console.log(JSON.stringify(r)),
++  });
+   const porta = Number(process.env.PORT ?? 8787);
+   const { servidor, encerrar: encerrarHttp } = criarServidorHttp({
+     gateway,

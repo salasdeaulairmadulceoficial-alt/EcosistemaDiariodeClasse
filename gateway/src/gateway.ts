@@ -3,6 +3,7 @@
 //   rota existe? -> quem chama (usuário ou sessão da IA)? -> limite de taxa -> nível (só IA)
 //   -> contexto do usuário -> papel permitido? -> step-up (se exige) -> operação ligada? -> executa.
 
+import { decodeJwt } from "jose";
 import { createHash, randomUUID } from "node:crypto";
 import { codificarCursor, ehUuid, montarItem, montarLista } from "./consulta.ts";
 import { ehTokenIa, ErroSessaoIa } from "./ia-sessoes.ts";
@@ -63,6 +64,25 @@ interface Resultado {
   corpo: unknown;
   etag?: string;
   cache?: "HIT" | "MISS";
+}
+
+/**
+ * Por que o login foi recusado, sem expor o token. Códigos da biblioteca jose, por exemplo:
+ * ERR_JWT_CLAIM_VALIDATION_FAILED (claim "iss" = projeto errado; "aud" = público errado), ERR_JWT_EXPIRED,
+ * ERR_JWS_SIGNATURE_VERIFICATION_FAILED (chave ou segredo errado), ERR_JWKS_NO_MATCHING_KEY.
+ * Quando o problema é o "iss", registra também o emissor que veio no token (é um endereço público do projeto).
+ */
+export function motivoDoLoginRecusado(token: string, e: unknown): Record<string, unknown> {
+  const x = (e ?? {}) as { code?: unknown; name?: unknown; claim?: unknown };
+  const r: Record<string, unknown> = { motivo: typeof x.code === "string" ? x.code : typeof x.name === "string" ? x.name : "desconhecido" };
+  if (typeof x.claim === "string") r.claim = x.claim;
+  if (x.claim === "iss") {
+    try {
+      const iss = decodeJwt(token).iss;
+      if (typeof iss === "string") r.iss_do_token = iss.slice(0, 200);
+    } catch { /* token ilegível: segue sem o emissor */ }
+  }
+  return r;
 }
 
 export function criarGateway(deps: Dependencias): (req: Request) => Promise<Response> {
@@ -266,7 +286,9 @@ export function criarGateway(deps: Dependencias): (req: Request) => Promise<Resp
       } else {
         try {
           claims = await deps.verificarJwt(token);
-        } catch {
+        } catch (e) {
+          // Só o MOTIVO vai para o log (nunca o token). Sem isto, "401 Token inválido" não dizia por quê.
+          deps.log?.({ nivel: "aviso", evento: "login_recusado", rid, ...motivoDoLoginRecusado(token, e) });
           throw new ErroHttp(401, "NAO_AUTENTICADO", "Token inválido ou vencido.", { "WWW-Authenticate": 'Bearer error="invalid_token"' });
         }
         sub = claims.sub;
