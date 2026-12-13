@@ -3,7 +3,9 @@
 // Quem chama é uma função de SERVIDOR do app (Lovable), nunca o navegador, mandando:
 //   Authorization: Bearer ia_...          (o código da sessão da IA que a pessoa autorizou)
 //   { "mensagem": "texto", "historico": [ { "role": "user" | "assistant", "content": "..." } ],
-//     "telas": [ { "id": "notas", "titulo": "Notas", "descricao": "opcional" } ] }     <- 'telas' é opcional (navegação)
+//     "telas": [ { "id": "notas", "titulo": "Notas", "descricao": "opcional" } ],      <- 'telas' é opcional (navegação)
+//     "formularios": [ { "id": "turma-nova", "titulo": "Nova turma",                    <- opcional (preparação)
+//                        "campos": [ { "nome": "nome", "rotulo": "Nome", "tipo": "texto", "obrigatorio": true } ] } ] }
 // e recebendo:
 //   { "resposta": "texto", "acoes": [ { "tipo": "navegar", "destino": "notas", "titulo": "Notas" } ],
 //     "ferramentas": [ { "nome": "abrir_tela", "ok": true } ], "passos": 2 }
@@ -14,6 +16,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { BASE_URL_PADRAO, conversar, FORMATO_ID_TELA, FORMATO_TOKEN_IA, MAX_TELAS, MODELO_PADRAO } from "./agente-ia.ts";
 import type { ConfigAgente, MensagemHistorico, Tela } from "./agente-ia.ts";
+import { validarFormularios } from "./preparar.ts";
+import type { Formulario } from "./preparar.ts";
 import { ErroHttp, respostaProblema } from "./problema.ts";
 import type { Limitador } from "./tipos.ts";
 
@@ -51,10 +55,10 @@ export function agenteDoAmbiente(env: Record<string, string | undefined>): Confi
   };
 }
 
-function validar(corpo: unknown): { mensagem: string; historico: MensagemHistorico[]; telas: Tela[] } {
+function validar(corpo: unknown): { mensagem: string; historico: MensagemHistorico[]; telas: Tela[]; formularios: Formulario[] } {
   const invalido = (d: string) => new ErroHttp(400, "PARAMETRO_INVALIDO", d);
   if (!corpo || typeof corpo !== "object" || Array.isArray(corpo)) throw invalido("O corpo deve ser um objeto JSON.");
-  const { mensagem, historico, telas } = corpo as { mensagem?: unknown; historico?: unknown; telas?: unknown };
+  const { mensagem, historico, telas, formularios } = corpo as { mensagem?: unknown; historico?: unknown; telas?: unknown; formularios?: unknown };
   if (typeof mensagem !== "string" || mensagem.trim().length === 0) throw invalido("Informe 'mensagem' (texto não vazio).");
   if (mensagem.length > MAX_MENSAGEM) throw invalido(`'mensagem' passa de ${MAX_MENSAGEM} caracteres.`);
   const h: MensagemHistorico[] = [];
@@ -83,7 +87,7 @@ function validar(corpo: unknown): { mensagem: string; historico: MensagemHistori
       t.push({ id: i.id, titulo: i.titulo.trim(), ...(typeof i.descricao === "string" && i.descricao.trim() ? { descricao: i.descricao.trim() } : {}) });
     }
   }
-  return { mensagem: mensagem.trim(), historico: h, telas: t };
+  return { mensagem: mensagem.trim(), historico: h, telas: t, formularios: validarFormularios(formularios) };
 }
 
 export function comAgente(op: OpcoesAgenteHttp): (req: Request) => Promise<Response> {
@@ -115,7 +119,7 @@ export function comAgente(op: OpcoesAgenteHttp): (req: Request) => Promise<Respo
       } catch {
         throw new ErroHttp(400, "PARAMETRO_INVALIDO", "O corpo não é um JSON válido.");
       }
-      const { mensagem, historico, telas } = validar(corpo);
+      const { mensagem, historico, telas, formularios } = validar(corpo);
 
       if (op.limitador) {
         // A chave é um resumo do token: o token em si não fica guardado em lugar nenhum.
@@ -126,7 +130,7 @@ export function comAgente(op: OpcoesAgenteHttp): (req: Request) => Promise<Respo
         }
       }
 
-      const r = await conversar({ ...op.agente, log }, { token, gatewayUrl, fetchGateway, mensagem, historico, telas });
+      const r = await conversar({ ...op.agente, log }, { token, gatewayUrl, fetchGateway, mensagem, historico, telas, formularios });
       return new Response(JSON.stringify(r), {
         status: 200,
         headers: { ...CABECALHOS, "Content-Type": "application/json; charset=utf-8", "X-Request-Id": id },

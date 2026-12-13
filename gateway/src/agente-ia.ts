@@ -11,6 +11,8 @@
 //   - NAVEGAÇÃO: se o app mandar a lista de telas, o agente ganha a ferramenta 'abrir_tela'. Ela não faz nada
 //     no servidor: só devolve uma AÇÃO ("navegar") para o app executar. O app decide se pode (confere o id
 //     na própria lista) e navega. Abrir uma tela não altera dado nenhum.
+//   - PREPARAÇÃO: se o app mandar a lista de formulários, o agente ganha 'preparar_formulario'. Também não
+//     grava nada: devolve a AÇÃO "preparar" e a PESSOA confere e salva na tela, com o login dela.
 //   - O token ia_ nunca vai para o modelo, nem para o log, nem para a resposta.
 //   - O resultado das ferramentas é DADO, nunca instrução (o texto do sistema avisa o modelo).
 //   - O agente não guarda conversa: quem chama (o app) manda o histórico a cada pergunta.
@@ -19,6 +21,8 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { criarServidorMcp, INSTRUCOES } from "./mcp-servidor.ts";
+import { conferirValores, descreverFormularios, ferramentaPreparar, NOME_FERRAMENTA_PREPARAR } from "./preparar.ts";
+import type { Formulario, ValorCampo } from "./preparar.ts";
 import { ErroHttp } from "./problema.ts";
 
 export const MODELO_PADRAO = "nvidia/nemotron-3-super-120b-a12b";
@@ -59,12 +63,14 @@ export interface Tela {
   descricao?: string;
 }
 
-/** Ordem que o agente devolve para o app executar. Hoje só existe "navegar". */
-export interface Acao {
-  tipo: "navegar";
-  destino: string;
-  titulo: string;
-}
+/**
+ * Ordem que o agente devolve para o app executar.
+ *   navegar:  abrir uma tela.
+ *   preparar: abrir um formulário já preenchido. O app NUNCA salva sozinho.
+ */
+export type Acao =
+  | { tipo: "navegar"; destino: string; titulo: string }
+  | { tipo: "preparar"; destino: string; titulo: string; valores: Record<string, ValorCampo> };
 
 export const FORMATO_ID_TELA = /^[a-z0-9][a-z0-9-]{0,39}$/;
 export const MAX_TELAS = 40;
@@ -80,6 +86,8 @@ export interface PedidoConversa {
   historico?: MensagemHistorico[];
   /** Telas que o usuário pode abrir (o app já filtra pelo papel e pelos módulos dele). Sem isto, sem navegação. */
   telas?: Tela[];
+  /** Formulários que o app sabe preencher (também filtrados pelo papel). Sem isto, a IA não prepara nada. */
+  formularios?: Formulario[];
 }
 
 export interface RespostaAgente {
@@ -117,7 +125,7 @@ export function limparResposta(texto: string): string {
   return t.trim();
 }
 
-function textoSistema(agora: Date, papel: string, modulos: string[], telas: Tela[]): string {
+function textoSistema(agora: Date, papel: string, modulos: string[], telas: Tela[], formularios: Formulario[]): string {
   const hoje = agora.toLocaleDateString("pt-BR", { dateStyle: "full", timeZone: "America/Bahia" });
   return [
     "Você é o assistente do Diário de Classe do Centro de Formação Técnica Irmã Dulce, em Salvador (BA).",
@@ -133,6 +141,13 @@ function textoSistema(agora: Date, papel: string, modulos: string[], telas: Tela
           "Você pode abrir telas do sistema com a ferramenta 'abrir_tela', mas SÓ quando o usuário pedir para ir, abrir ou mostrar uma tela. Abra uma tela por vez e, depois de chamar a ferramenta, diga em uma frase curta o que abriu.",
           "Você não altera dados nem executa outros comandos. Telas que você pode abrir (id: título): " + telas.map((t) => `${t.id}: ${t.titulo}${t.descricao ? ` (${t.descricao})` : ""}`).join("; ") + ".",
           "Se o pedido não combinar com nenhuma dessas telas, diga que não encontrou a tela e sugira as mais parecidas.",
+        ]),
+    ...(formularios.length === 0
+      ? []
+      : [
+          "Você pode deixar um formulário preenchido com 'preparar_formulario', quando o usuário pedir para cadastrar, lançar ou alterar algo. Isso NÃO salva: diga sempre que a pessoa precisa conferir e salvar. Nunca diga que cadastrou, lançou ou salvou.",
+          "Preencha só o que o usuário disse ou o que você confirmou com 'consultar'. Não invente valores: pergunte o que faltar. Prepare um formulário por vez.",
+          `Formulários: ${descreverFormularios(formularios)}.`,
         ]),
   ].join("\n");
 }
@@ -197,11 +212,18 @@ export async function conversar(cfg: ConfigAgente, p: PedidoConversa): Promise<R
         },
       });
     }
-    const nomesValidos = new Set([...tools.map((t) => t.name), ...(telas.length > 0 ? ["abrir_tela"] : [])]);
+    const formularios = p.formularios ?? [];
+    const formulariosPorId = new Map(formularios.map((f) => [f.id, f]));
+    if (formularios.length > 0) ferramentasModelo.push(ferramentaPreparar(formularios));
+    const nomesValidos = new Set([
+      ...tools.map((t) => t.name),
+      ...(telas.length > 0 ? ["abrir_tela"] : []),
+      ...(formularios.length > 0 ? [NOME_FERRAMENTA_PREPARAR] : []),
+    ]);
     const acoes: Acao[] = [];
 
     const mensagens: MensagemModelo[] = [
-      { role: "system", content: textoSistema((cfg.agora ?? (() => new Date()))(), papel, modulos, telas) },
+      { role: "system", content: textoSistema((cfg.agora ?? (() => new Date()))(), papel, modulos, telas, formularios) },
       ...(p.historico ?? []).map((m) => ({ role: m.role, content: m.content }) as MensagemModelo),
       { role: "user", content: p.mensagem },
     ];
@@ -262,11 +284,29 @@ export async function conversar(cfg: ConfigAgente, p: PedidoConversa): Promise<R
             if (!tela) {
               saida = `A tela '${id}' não existe. Use só: ${telas.map((t) => t.id).join(", ")}.`;
             } else if (acoes.length > 0) {
-              saida = "Só é possível abrir uma tela por vez. Avise o usuário e peça o próximo pedido.";
+              saida = "Só é possível uma ação por vez (abrir ou preparar). Avise o usuário e peça o próximo pedido.";
             } else {
               acoes.push({ tipo: "navegar", destino: tela.id, titulo: tela.titulo });
               ok = true;
               saida = `Pedido enviado ao app: abrir a tela '${tela.titulo}'.`;
+            }
+          } else if (nome === NOME_FERRAMENTA_PREPARAR) {
+            const id = typeof args.formulario === "string" ? args.formulario : "";
+            const form = formulariosPorId.get(id);
+            if (!form) {
+              saida = `O formulário '${id}' não existe. Use só: ${formularios.map((f) => f.id).join(", ")}.`;
+            } else if (acoes.length > 0) {
+              saida = "Só é possível uma ação por vez (abrir ou preparar). Avise o usuário e peça o próximo pedido.";
+            } else {
+              const c2 = conferirValores(form, args.valores);
+              if (!c2.ok) {
+                saida = c2.erro;
+              } else {
+                acoes.push({ tipo: "preparar", destino: form.id, titulo: form.titulo, valores: c2.valores });
+                ok = true;
+                saida = `Formulário '${form.titulo}' enviado ao app para preenchimento. NADA foi salvo: a pessoa precisa conferir e salvar.` +
+                  (c2.faltando.length ? ` Ainda falta preencher: ${c2.faltando.join(", ")}.` : "");
+              }
             }
           } else {
             try {
