@@ -321,3 +321,49 @@ test("HTTP: lista de telas inválida recebe 400", async () => {
   ];
   for (const c of casos) assert.equal((await handler(post({ mensagem: "oi", telas: c }))).status, 400, JSON.stringify(c).slice(0, 50));
 });
+
+// ---- preparação de formulários ----
+const FORMS = [{ id: "turma-nova", titulo: "Nova turma", campos: [
+  { nome: "nome", rotulo: "Nome", tipo: "texto" as const, obrigatorio: true },
+  { nome: "turno", rotulo: "Turno", tipo: "opcao" as const, opcoes: ["Manhã", "Noite"], obrigatorio: true },
+  { nome: "inicio", rotulo: "Início", tipo: "data" as const },
+] }];
+const perguntar = (app: (r: Request) => Promise<Response>, corpo: unknown) =>
+  app(new Request(`${BASE}/agente/conversar`, { method: "POST", headers: { authorization: `Bearer ${TOKEN}` }, body: JSON.stringify(corpo) }));
+
+test("preparar: devolve a ação com os valores, sem nenhuma chamada de escrita", async () => {
+  const gw = gatewayFalso();
+  const metodos: string[] = [];
+  const m = modeloFalso([
+    { content: null, tool_calls: [chamada("c1", "preparar_formulario", { formulario: "turma-nova", valores: { nome: "Técnico 12" } })] },
+    { content: "Deixei preenchido. Falta o turno; confira e salve." },
+  ]);
+  const app = comAgente({ gateway: (r) => { metodos.push(r.method); return gw.f(r); }, agente: cfg(m.f) });
+  const res = await perguntar(app, { mensagem: "cadastre a turma Técnico 12", formularios: FORMS });
+  assert.equal(res.status, 200);
+  const r = await res.json() as { acoes: unknown[] };
+  assert.deepEqual(r.acoes, [{ tipo: "preparar", destino: "turma-nova", titulo: "Nova turma", valores: { nome: "Técnico 12" } }]);
+  assert.ok(metodos.every((x) => x === "GET"));
+  const retorno = m.pedidos[1]?.corpo.messages.find((x) => x.role === "tool")?.content ?? "";
+  assert.ok(retorno.includes("NADA foi salvo") && retorno.includes("Turno"));
+});
+
+test("preparar: campo inventado, opção errada e data impossível não geram ação", async () => {
+  for (const valores of [{ apagar: true }, { turno: "Tarde" }, { inicio: "2026-02-30" }, {}]) {
+    const gw = gatewayFalso();
+    const m = modeloFalso([{ content: null, tool_calls: [chamada("c1", "preparar_formulario", { formulario: "turma-nova", valores })] }, { content: "Qual o turno?" }]);
+    const r = await conversar(cfg(m.f), { token: TOKEN, gatewayUrl: BASE, fetchGateway: gw.comoFetch, mensagem: "x", formularios: FORMS });
+    assert.deepEqual(r.acoes, [], JSON.stringify(valores));
+    assert.deepEqual(r.ferramentas, [{ nome: "preparar_formulario", ok: false }]);
+  }
+});
+
+test("preparar: sem formulários a ferramenta não é oferecida; campo pessoal recebe 400", async () => {
+  const gw = gatewayFalso();
+  const m = modeloFalso([{ content: "Olá!" }]);
+  await conversar(cfg(m.f), { token: TOKEN, gatewayUrl: BASE, fetchGateway: gw.comoFetch, mensagem: "oi" });
+  assert.ok(!m.pedidos[0]?.corpo.tools.some((t) => t.function.name === "preparar_formulario"));
+  const app = comAgente({ gateway: gw.f, agente: cfg(modeloFalso([]).f) });
+  const res = await perguntar(app, { mensagem: "oi", formularios: [{ id: "a", titulo: "A", campos: [{ nome: "cpf", rotulo: "CPF", tipo: "texto" }] }] });
+  assert.equal(res.status, 400);
+});
