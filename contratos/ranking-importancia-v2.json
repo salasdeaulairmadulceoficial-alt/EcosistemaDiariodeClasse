@@ -1,0 +1,3484 @@
+{
+  "versao": "2.0",
+  "gerado_em": "2026-12-17",
+  "substitui": "1.0",
+  "fonte": "inventario-tecnico-diario-de-classe.json (Lovable) + contrato OpenAPI v1.2.0",
+  "regra_principal": "TODAS as operações entram no second brain. A prioridade é só etiqueta de ordem de tratamento; nada é descartado.",
+  "prioridade": {
+    "forte": "conferência completa",
+    "medio": "conferência resumida",
+    "registro": "entra e fica consultável, sem conferência"
+  },
+  "metodo": {
+    "grava": 3,
+    "por_tela_ate_6": 0.5,
+    "por_dependente_ate_7": 0.8,
+    "dispara_aviso_evento": 3,
+    "gera_altera_documento": 3,
+    "integracao_externa": 2,
+    "regra_de_negocio": 2,
+    "auditoria": 1
+  },
+  "como_alterar": "Editar a prioridade de uma operação, subir a versão (v3, v4...) e dar push. O webhook aplica a nova regra; registros antigos guardam a versão com que entraram.",
+  "governanca": {
+    "principio": "O second brain pode SUGERIR; nenhuma mudança é aplicada sem aprovação humana.",
+    "tipos_de_sugestao": [
+      "mudar_prioridade",
+      "nova_fonte_externa",
+      "atualizar_conteudo_programatico",
+      "atualizar_material_didatico",
+      "adicionar_aprovador"
+    ],
+    "estado_da_proposta": [
+      "proposta",
+      "em_revisao",
+      "aprovada",
+      "rejeitada",
+      "aplicada"
+    ],
+    "aprovadores": {
+      "papeis": [
+        "professor_da_disciplina",
+        "coordenacao"
+      ],
+      "regra": "combinação dos dois para conteúdo de saúde (a confirmar)",
+      "lista_nominal": []
+    },
+    "fontes_externas_aprovadas": {
+      "lista": [],
+      "observacao": "Vazia por decisão: o second brain solicita a lista e a pessoa responsável confirma cada fonte. Guardar link e data de cada atualização."
+    },
+    "proibido_sem_aprovacao": [
+      "publicar no Google Sala de Aula",
+      "alterar conteúdo programático",
+      "alterar prioridade",
+      "incluir fonte ou aprovador"
+    ]
+  },
+  "campos_do_payload_por_operacao": [
+    "id",
+    "versao_regra",
+    "prioridade",
+    "marcas",
+    "modulo",
+    "acao",
+    "ocorrido_em"
+  ],
+  "contagem": {
+    "total": 118,
+    "por_prioridade": {
+      "forte": 7,
+      "medio": 23,
+      "registro": 88
+    },
+    "por_marca": {
+      "documento": 26,
+      "envio_ao_professor": 9,
+      "integracao_externa": 32,
+      "envio_ao_aluno": 7
+    }
+  },
+  "operacoes_fora_do_contrato_de_api": [
+    {
+      "operacao": "Quadros Presença/Notas do Kanban (kanban_alertas): listar, sincronizar regras, mover, marcar lido",
+      "onde": "/backlog"
+    },
+    {
+      "operacao": "Aviso de pendência ao aluno, página de confirmação por token e resposta automática",
+      "onde": "/backlog, /confirmacao/$token, cron kanban-pendencias"
+    },
+    {
+      "operacao": "Comunicado de triagem por e-mail a partir de card de anotação",
+      "onde": "/backlog"
+    },
+    {
+      "operacao": "Aviso de ocorrência ao professor (fila, envio, reenvio) e ciente por token",
+      "onde": "/gestao-excecoes, /attendance, /ciente/$token"
+    },
+    {
+      "operacao": "Cadastro de Pessoal Administrativo (cad_pessoal_administrativo), ativação/remoção de login e envio de acesso",
+      "onde": "/pessoal-administrativo"
+    },
+    {
+      "operacao": "Operações da IA com confirmação (ia_operacoes: propor, confirmar, cancelar)",
+      "onde": "/minha-ia e assistente flutuante"
+    },
+    {
+      "operacao": "Conversa interna da IA, consultas fechadas (consultar_dados), voz em tempo real, transcrição, abrir tela e preparar formulário de turma",
+      "onde": "/minha-ia, /api/ia/chat, /api/ia/transcrever"
+    },
+    {
+      "operacao": "Recalcular turmas após mudança de calendário com prévia (a API tem só o registro em /cascatas-feriado e PUT da sequência)",
+      "onde": "/admin#cronogramas"
+    },
+    {
+      "operacao": "Atestado de Matrícula, Capa dos Relatórios, Perfil do Aluno, Contrato educacional do aluno, Lista de presença PDF, impressão do Cronograma, relatório de Padrões e de Conteúdo por turno",
+      "onde": "Central de Impressões, Estudantes, Turmas, Cronograma, Admin"
+    },
+    {
+      "operacao": "Informativo de Notas com carga horária (variante)",
+      "onde": "/students"
+    },
+    {
+      "operacao": "Pré-visualização do template de e-mail",
+      "onde": "/email-template"
+    },
+    {
+      "operacao": "Envio de acesso por e-mail ao pessoal administrativo",
+      "onde": "/pessoal-administrativo"
+    },
+    {
+      "operacao": "Lançamento individual atômico de notas + média (RPC salvar_notas_aluno; a API tem PUT /notas/lote e /medias separados)",
+      "onde": "/grades"
+    },
+    {
+      "operacao": "Atualização automática do status das turmas ao abrir a tela",
+      "onde": "/turmas"
+    },
+    {
+      "operacao": "Painel de alertas de aceite pendente e projeções de Análise Preditiva/Smart Finance (cálculos no navegador)",
+      "onde": "/payroll, /predictive, /smart-finance"
+    },
+    {
+      "operacao": "Acessos delegados lidos/gravados diretamente (papéis)",
+      "onde": "login, Professores, Pessoal Administrativo"
+    },
+    {
+      "operacao": "API RPA genérica por tabela (/api/public/rpa/v1/{tabela}) e cron de pendências (/api/public/cron/kanban-pendencias)",
+      "onde": "rotas públicas do app"
+    },
+    {
+      "operacao": "Gatilhos do banco sem rota: valor da aula, logs preditivos, contratos desatualizados, cards de anotação, proteção de nota travada e de aula de sequência",
+      "onde": "banco"
+    }
+  ],
+  "operacoes": [
+    {
+      "id": "op-057",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "salvar sequência de disciplinas da turma",
+      "tipo": "processamento",
+      "prioridade": "forte",
+      "score": 17.1,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 7,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "disciplinas",
+        "cronograma_mestre",
+        "cad_disciplinas",
+        "presencas"
+      ],
+      "dependencias": [
+        "Cronograma",
+        "Presença",
+        "Notas",
+        "Aceite",
+        "Pagamentos",
+        "Kanban",
+        "/turmas/{id}/sequencia"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 1
+    },
+    {
+      "id": "op-061",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "revisar e enviar contrato de professor",
+      "tipo": "processamento",
+      "prioridade": "forte",
+      "score": 16.4,
+      "marcas": [
+        "envio_ao_professor",
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 2,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "contratos_professores"
+      ],
+      "dependencias": [
+        "Aceite Cronograma",
+        "Pagamentos (alertas)",
+        "/contratos"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 2
+    },
+    {
+      "id": "op-052",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "aplicar reposição no cronograma",
+      "tipo": "processamento",
+      "prioridade": "forte",
+      "score": 15.7,
+      "marcas": [
+        "envio_ao_professor",
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 4,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "disciplinas",
+        "cronograma_mestre",
+        "reposicoes_cronograma",
+        "audit_trail",
+        "contratos_professores"
+      ],
+      "dependencias": [
+        "Cronograma",
+        "Contratos",
+        "Pagamentos",
+        "/reposicoes"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 3
+    },
+    {
+      "id": "op-009",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "registrar falta de aula da turma",
+      "tipo": "processamento",
+      "prioridade": "forte",
+      "score": 15.5,
+      "marcas": [
+        "envio_ao_professor",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 5,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "cronograma_mestre",
+        "avisos_ocorrencia_professor",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "Gestão de Exceções",
+        "Reposição",
+        "Pagamentos",
+        "Aceite Cronograma",
+        "/turmas/{id}/faltas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 4
+    },
+    {
+      "id": "op-045",
+      "modulo": "Central de Notificações",
+      "rota": "/notification-center",
+      "acao": "enviar Informativo de Notas (individual/lote)",
+      "tipo": "processamento",
+      "prioridade": "forte",
+      "score": 15.3,
+      "marcas": [
+        "envio_ao_aluno",
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 3,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/informativos"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 5
+    },
+    {
+      "id": "op-048",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "incluir ocorrência (falta/cancelamento)",
+      "tipo": "edição",
+      "prioridade": "forte",
+      "score": 15.2,
+      "marcas": [
+        "envio_ao_professor",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 4,
+        "telas": 2,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "cronograma_mestre",
+        "avisos_ocorrencia_professor",
+        "audit_trail",
+        "logs_preditivos"
+      ],
+      "dependencias": [
+        "Pagamentos",
+        "Análise Preditiva",
+        "Aceite",
+        "/aulas/{id}/ocorrencia"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 6
+    },
+    {
+      "id": "op-044",
+      "modulo": "Central de Notificações",
+      "rota": "/notification-center",
+      "acao": "enviar Evolução Pedagógica em lote",
+      "tipo": "processamento",
+      "prioridade": "forte",
+      "score": 14.8,
+      "marcas": [
+        "envio_ao_aluno",
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 2,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/emails/evolucao-pedagogica/lote"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 7
+    },
+    {
+      "id": "op-099",
+      "modulo": "Professores",
+      "rota": "/professores",
+      "acao": "criar/editar professor",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 12.9,
+      "marcas": [
+        "envio_ao_professor",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "cad_professores",
+        "acessos_delegados"
+      ],
+      "dependencias": [
+        "Presença/Notas (escopo)",
+        "Contratos",
+        "/professores"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 8
+    },
+    {
+      "id": "op-051",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "reenviar aviso ao professor",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 12.8,
+      "marcas": [
+        "envio_ao_professor",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 2,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "avisos_ocorrencia_professor",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "/ciente/$token"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 9
+    },
+    {
+      "id": "op-017",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "importar aluno e notas a partir de diploma (IA)",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 12.6,
+      "marcas": [
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "students",
+        "notas",
+        "medias_alunos",
+        "estagios_alunos"
+      ],
+      "dependencias": [
+        "Diplomas",
+        "Perfil do Aluno (estágios)"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 10
+    },
+    {
+      "id": "op-067",
+      "modulo": "Módulo Administrativo — Controle de Diplomas",
+      "rota": "/admin#diplomas",
+      "acao": "enviar solicitação de documentos",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 12.3,
+      "marcas": [
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "diplomas"
+      ],
+      "dependencias": [
+        "/diplomas/{id}/solicitacao-documentos"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 11
+    },
+    {
+      "id": "op-088",
+      "modulo": "Conteúdo Programático",
+      "rota": "/programmatic-content",
+      "acao": "importar PDF/DOC/DOCX com IA",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 12.3,
+      "marcas": [
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "conteudo_programatico_aulas"
+      ],
+      "dependencias": [
+        "/importacoes/conteudo"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 12
+    },
+    {
+      "id": "op-110",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "e-mail individual Evolução Pedagógica",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 12.3,
+      "marcas": [
+        "envio_ao_aluno",
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/emails/evolucao-pedagogica/estudantes/{id}"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 13
+    },
+    {
+      "id": "op-115",
+      "modulo": "Confirmação do aluno",
+      "rota": "/confirmacao/$token",
+      "acao": "confirmar pendência",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 12.3,
+      "marcas": [
+        "envio_ao_aluno",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "kanban_alertas",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "Backlog"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 14
+    },
+    {
+      "id": "op-054",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "enviar contrato atualizado",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 12.0,
+      "marcas": [
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "contratos_professores"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 15
+    },
+    {
+      "id": "op-076",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "tabela de valores hora-aula",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 11.9,
+      "marcas": [
+        "envio_ao_professor"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "tabela_valores_hora",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "Contratos",
+        "valor_calculado das aulas",
+        "/valores-hora"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 16
+    },
+    {
+      "id": "op-020",
+      "modulo": "Anotações",
+      "rota": "/notes",
+      "acao": "criar anotação",
+      "tipo": "criação",
+      "prioridade": "medio",
+      "score": 11.7,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 4,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "anotacoes",
+        "backlog_anotacoes"
+      ],
+      "dependencias": [
+        "Backlog",
+        "Dashboard",
+        "/anotacoes",
+        "/backlog"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 17
+    },
+    {
+      "id": "op-005",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "salvar chamada",
+      "tipo": "criação",
+      "prioridade": "medio",
+      "score": 11.6,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 7,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "presencas",
+        "conteudo_programatico_aulas"
+      ],
+      "dependencias": [
+        "Dashboard",
+        "Turmas (estatísticas)",
+        "Estudantes",
+        "Relatório de Progresso",
+        "Kanban Presença (frequência baixa, faltas seguidas, chamada não lançada)",
+        "E-mail Evolução Pedagógica",
+        "/presencas da API"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 18
+    },
+    {
+      "id": "op-013",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "lançar/editar nota (grade da turma)",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 11.6,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 8,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "notas",
+        "medias_alunos"
+      ],
+      "dependencias": [
+        "Informativo de Notas",
+        "Relatório de Progresso",
+        "Kanban Notas",
+        "Diplomas (componentes)",
+        "Turmas",
+        "Estudantes",
+        "/notas",
+        "/medias"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 19
+    },
+    {
+      "id": "op-042",
+      "modulo": "Backlog (Kanban)",
+      "rota": "/backlog",
+      "acao": "enviar comunicado de triagem",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 11.5,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "backlog_anotacoes",
+        "audit_trail"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 20
+    },
+    {
+      "id": "op-070",
+      "modulo": "Módulo Administrativo — Backup",
+      "rota": "/admin#backup",
+      "acao": "backup manual",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 11.3,
+      "marcas": [
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/backups"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 21
+    },
+    {
+      "id": "op-096",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "informativo de notas da turma",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 11.0,
+      "marcas": [
+        "envio_ao_aluno",
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 22
+    },
+    {
+      "id": "op-111",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "informativo de notas (com e sem carga horária)",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 11.0,
+      "marcas": [
+        "envio_ao_aluno",
+        "documento",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": true,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 23
+    },
+    {
+      "id": "op-001",
+      "modulo": "Login",
+      "rota": "/auth",
+      "acao": "entrar com e-mail e senha",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 10.8,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 9,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "todas as telas (define menu e rotas)"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 24
+    },
+    {
+      "id": "op-102",
+      "modulo": "Pessoal Administrativo",
+      "rota": "/pessoal-administrativo",
+      "acao": "listar/criar/editar cadastro",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 10.5,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "cad_pessoal_administrativo",
+        "acessos_delegados"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 25
+    },
+    {
+      "id": "op-027",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "confirmar proposta (botão)",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 10.3,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "diplomas",
+        "ia_operacoes",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "Controle de Diplomas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 26
+    },
+    {
+      "id": "op-041",
+      "modulo": "Backlog (Kanban)",
+      "rota": "/backlog",
+      "acao": "enviar aviso de pendência ao aluno",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 10.3,
+      "marcas": [
+        "envio_ao_aluno",
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "kanban_alertas",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "/confirmacao/$token"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 27
+    },
+    {
+      "id": "op-008",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "editar disciplina",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 10.1,
+      "marcas": [
+        "envio_ao_professor"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "disciplinas"
+      ],
+      "dependencias": [
+        "Contratos",
+        "Aceite Cronograma"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 28
+    },
+    {
+      "id": "op-034",
+      "modulo": "Aceite Cronograma",
+      "rota": "/aceite-cronograma",
+      "acao": "aceitar contrato",
+      "tipo": "edição",
+      "prioridade": "medio",
+      "score": 10.1,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "contratos_professores",
+        "cronograma_mestre"
+      ],
+      "dependencias": [
+        "Pagamentos (alertas de aceite)",
+        "/contratos/{id}/aceite"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 29
+    },
+    {
+      "id": "op-039",
+      "modulo": "Backlog (Kanban)",
+      "rota": "/backlog",
+      "acao": "sincronizar alertas automáticos",
+      "tipo": "processamento",
+      "prioridade": "medio",
+      "score": 10.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "kanban_alertas"
+      ],
+      "dependencias": [
+        "Cron kanban-pendencias",
+        "/confirmacao/$token"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 30
+    },
+    {
+      "id": "op-060",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "padrões de disciplinas (carga total/diária por turno)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 9.4,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "padroes_disciplinas"
+      ],
+      "dependencias": [
+        "Sequência",
+        "Professores",
+        "Conteúdo Programático"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 31
+    },
+    {
+      "id": "op-087",
+      "modulo": "Conteúdo Programático",
+      "rota": "/programmatic-content",
+      "acao": "criar/editar/excluir aula do plano",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 9.4,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 2,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "conteudo_programatico_aulas"
+      ],
+      "dependencias": [
+        "Presença (plano do dia)",
+        "Contratos",
+        "/planos-aula"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 32
+    },
+    {
+      "id": "op-068",
+      "modulo": "Módulo Administrativo — Controle de Diplomas",
+      "rota": "/admin#diplomas",
+      "acao": "gerar documento do diploma",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 9.3,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "diplomas"
+      ],
+      "dependencias": [
+        "/diplomas/{id}/documento"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 33
+    },
+    {
+      "id": "op-101",
+      "modulo": "Professores",
+      "rota": "/professores",
+      "acao": "enviar acesso por e-mail",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 9.3,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/professores/{id}/acesso/envio"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 34
+    },
+    {
+      "id": "op-079",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "fechar folha do mês",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 8.9,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "folha_fechamento",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "Gestão de Exceções",
+        "Reposição",
+        "/folhas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 35
+    },
+    {
+      "id": "op-069",
+      "modulo": "Módulo Administrativo — Controle de Diplomas",
+      "rota": "/admin#diplomas",
+      "acao": "importar diplomas em lote (IA)",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 8.8,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "students",
+        "notas",
+        "medias_alunos",
+        "estagios_alunos",
+        "diplomas"
+      ],
+      "dependencias": [
+        "/importacoes/diplomas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 36
+    },
+    {
+      "id": "op-023",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "conversar por texto com a assistente",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 8.5,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 37
+    },
+    {
+      "id": "op-104",
+      "modulo": "Pessoal Administrativo",
+      "rota": "/pessoal-administrativo",
+      "acao": "enviar acesso por e-mail",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 8.5,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 38
+    },
+    {
+      "id": "op-040",
+      "modulo": "Backlog (Kanban)",
+      "rota": "/backlog",
+      "acao": "mover card / marcar lido",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 8.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 3,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "kanban_alertas",
+        "backlog_anotacoes",
+        "anotacoes"
+      ],
+      "dependencias": [
+        "Anotações"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 39
+    },
+    {
+      "id": "op-063",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "contas administrativas (criar/listar/remover)",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 8.3,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "acessos_delegados"
+      ],
+      "dependencias": [
+        "/contas-administrativas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 40
+    },
+    {
+      "id": "op-058",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "gerenciar feriados e recessos",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 8.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "feriados"
+      ],
+      "dependencias": [
+        "Recalcular turmas",
+        "/feriados"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 41
+    },
+    {
+      "id": "op-092",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "criar/editar turma",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 8.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "turmas"
+      ],
+      "dependencias": [
+        "quase todas as telas",
+        "/turmas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 42
+    },
+    {
+      "id": "op-007",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "adicionar disciplina",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 7.9,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "disciplinas",
+        "presencas"
+      ],
+      "dependencias": [
+        "Cronograma",
+        "Notas",
+        "Contratos"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 43
+    },
+    {
+      "id": "op-095",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "adicionar aluno visitante",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 7.9,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "class_guest_enrollments"
+      ],
+      "dependencias": [
+        "Presença",
+        "Notas",
+        "/matriculas-visitantes"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 44
+    },
+    {
+      "id": "op-033",
+      "modulo": "Aceite Cronograma",
+      "rota": "/aceite-cronograma",
+      "acao": "aceitar aulas",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.6,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "cronograma_mestre"
+      ],
+      "dependencias": [
+        "Pagamentos (alertas)",
+        "/aulas/aceite"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 45
+    },
+    {
+      "id": "op-031",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "sessões do gateway externo (listar/autorizar/parar/parar tudo)",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 7.5,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 46
+    },
+    {
+      "id": "op-021",
+      "modulo": "Anotações",
+      "rota": "/notes",
+      "acao": "editar anotação / status de acompanhamento",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "anotacoes",
+        "backlog_anotacoes"
+      ],
+      "dependencias": [
+        "Backlog"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 47
+    },
+    {
+      "id": "op-035",
+      "modulo": "Aceite Cronograma",
+      "rota": "/aceite-cronograma",
+      "acao": "editar aceite (master)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "contratos_professores",
+        "cronograma_mestre",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "/aceites/{tipo}/{id}"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 48
+    },
+    {
+      "id": "op-053",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "desfazer reposição",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 7.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "disciplinas",
+        "cronograma_mestre",
+        "reposicoes_cronograma",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "/reposicoes/{id}/desfazer"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 49
+    },
+    {
+      "id": "op-094",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "importar turma/alunos por PDF ou ficha (IA)",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 7.3,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "turmas",
+        "students"
+      ],
+      "dependencias": [
+        "/importacoes/matriculas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 50
+    },
+    {
+      "id": "op-014",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "travar/destravar nota",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "notas"
+      ],
+      "dependencias": [
+        "API RPA (nota_travada)",
+        "/notas/{id}/destravar"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 51
+    },
+    {
+      "id": "op-065",
+      "modulo": "Módulo Administrativo — Controle de Diplomas",
+      "rota": "/admin#diplomas",
+      "acao": "criar/mover/editar diploma (status, checklist, data de entrada)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "diplomas"
+      ],
+      "dependencias": [
+        "Minha IA (proposta)",
+        "/diplomas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 52
+    },
+    {
+      "id": "op-077",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "valores de estágio",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "valores_estagio"
+      ],
+      "dependencias": [
+        "Smart Finance",
+        "/valores-estagio"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 53
+    },
+    {
+      "id": "op-089",
+      "modulo": "Conteúdo Programático",
+      "rota": "/programmatic-content",
+      "acao": "anexar/remover documentos",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 7.1,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "conteudo_programatico_docs"
+      ],
+      "dependencias": [
+        "Backup",
+        "/documentos-conteudo"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 54
+    },
+    {
+      "id": "op-029",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "voz em tempo real",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 7.0,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 55
+    },
+    {
+      "id": "op-030",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "transcrever áudio",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 7.0,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 56
+    },
+    {
+      "id": "op-049",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "editar situação/observações",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.0,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "cronograma_mestre",
+        "avisos_ocorrencia_professor",
+        "audit_trail"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 57
+    },
+    {
+      "id": "op-050",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "excluir ocorrência",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 7.0,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "cronograma_mestre",
+        "audit_trail"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 58
+    },
+    {
+      "id": "op-011",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "gerenciar feriados no calendário",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 6.9,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "feriados"
+      ],
+      "dependencias": [
+        "Cronogramas",
+        "Sequência",
+        "Kanban"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 59
+    },
+    {
+      "id": "op-108",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "estágios do aluno",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 6.9,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 3,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "estagios_alunos"
+      ],
+      "dependencias": [
+        "Perfil do Aluno",
+        "Diplomas",
+        "/estagios-alunos"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 60
+    },
+    {
+      "id": "op-006",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "selecionar/registrar plano de aula do dia",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 6.8,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "conteudo_programatico_aulas"
+      ],
+      "dependencias": [
+        "Contratos de professores (gatilho desatualiza contrato)"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 61
+    },
+    {
+      "id": "op-106",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "criar/editar estudante",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 6.6,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 4,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "students"
+      ],
+      "dependencias": [
+        "todas as telas acadêmicas",
+        "/estudantes"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 62
+    },
+    {
+      "id": "op-073",
+      "modulo": "Módulo Administrativo — Backup",
+      "rota": "/admin#backup",
+      "acao": "agendar backup diário (ligar/horário)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 6.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": true,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 63
+    },
+    {
+      "id": "op-107",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "importar lista/ficha (IA)",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 6.5,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "students"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 64
+    },
+    {
+      "id": "op-015",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "lançamento individual por aluno (uma disciplina)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 6.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "notas",
+        "medias_alunos"
+      ],
+      "dependencias": [
+        "mesmas de lançar nota"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 65
+    },
+    {
+      "id": "op-059",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "recalcular turmas após mudança de calendário",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 6.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "disciplinas",
+        "cronograma_mestre",
+        "cascade_logs"
+      ],
+      "dependencias": [
+        "/cascatas-feriado"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 66
+    },
+    {
+      "id": "op-072",
+      "modulo": "Módulo Administrativo — Backup",
+      "rota": "/admin#backup",
+      "acao": "restaurar backup",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 6.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "(todas as tabelas da lista de backup)"
+      ],
+      "dependencias": [
+        "todas as telas"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 67
+    },
+    {
+      "id": "op-056",
+      "modulo": "Cronograma (visualização)",
+      "rota": "/cronograma",
+      "acao": "imprimir cronograma A4 paisagem",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 6.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 68
+    },
+    {
+      "id": "op-084",
+      "modulo": "Central de Impressões — Relatório de Progresso Acadêmico",
+      "rota": "/central-impressoes/progresso-academico",
+      "acao": "imprimir todos / capa dos relatórios",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 6.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 69
+    },
+    {
+      "id": "op-025",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "preparar formulário de nova turma (Revisar)",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 5.8,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "Turmas (AddTurmaDialog)"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 70
+    },
+    {
+      "id": "op-078",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "cálculo da folha",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.8,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 1,
+        "telas": 11,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/relatorios/folha"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 71
+    },
+    {
+      "id": "op-083",
+      "modulo": "Central de Impressões — Relatório de Progresso Acadêmico",
+      "rota": "/central-impressoes/progresso-academico",
+      "acao": "gerar relatório por turma/disciplina",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.8,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 1,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/relatorios/progresso-academico"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 72
+    },
+    {
+      "id": "op-016",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "todas as notas do aluno (todas as disciplinas)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 5.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "notas",
+        "medias_alunos"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 73
+    },
+    {
+      "id": "op-026",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "propor alteração da data de entrada de diploma",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 5.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "ia_operacoes"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 74
+    },
+    {
+      "id": "op-103",
+      "modulo": "Pessoal Administrativo",
+      "rota": "/pessoal-administrativo",
+      "acao": "excluir cadastro",
+      "tipo": "exclusão",
+      "prioridade": "registro",
+      "score": 5.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "cad_pessoal_administrativo",
+        "acessos_delegados"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 75
+    },
+    {
+      "id": "op-117",
+      "modulo": "Ciente do professor",
+      "rota": "/ciente/$token",
+      "acao": "registrar ciente",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 5.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": true
+      },
+      "tabelas_gravadas": [
+        "avisos_ocorrencia_professor",
+        "audit_trail"
+      ],
+      "dependencias": [
+        "Gestão de Exceções"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 76
+    },
+    {
+      "id": "op-037",
+      "modulo": "Direção e Secretaria",
+      "rota": "/autorizacoes",
+      "acao": "salvar signatários (diretora/secretária)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 5.1,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 2,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "autorizacoes_escolares"
+      ],
+      "dependencias": [
+        "Perfil do Aluno",
+        "/autorizacoes-escolares"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 77
+    },
+    {
+      "id": "op-003",
+      "modulo": "Dashboard",
+      "rota": "/",
+      "acao": "carregar indicadores (alunos, turmas, frequência, notas, anotações, plano do dia)",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 9,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 78
+    },
+    {
+      "id": "op-004",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "carregar chamada (turma, disciplina, data, alunos, visitantes)",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 8,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 79
+    },
+    {
+      "id": "op-010",
+      "modulo": "Controle de Presença",
+      "rota": "/attendance",
+      "acao": "histórico de frequência do aluno",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 8,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 80
+    },
+    {
+      "id": "op-024",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "abrir tela por comando",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 81
+    },
+    {
+      "id": "op-055",
+      "modulo": "Cronograma (visualização)",
+      "rota": "/cronograma",
+      "acao": "visualizar cronograma por turma/turno/curso",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 14,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 82
+    },
+    {
+      "id": "op-091",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "listar turmas com estatísticas",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 11,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 83
+    },
+    {
+      "id": "op-112",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "contrato educacional do aluno",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 84
+    },
+    {
+      "id": "op-113",
+      "modulo": "Perfil do Aluno",
+      "rota": "/alunos/$id/perfil",
+      "acao": "exibir/imprimir perfil",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 85
+    },
+    {
+      "id": "op-118",
+      "modulo": "Assistente flutuante (todas as telas)",
+      "rota": "(layout autenticado)",
+      "acao": "conversa/voz compartilhada",
+      "tipo": "processamento",
+      "prioridade": "registro",
+      "score": 5.0,
+      "marcas": [
+        "integracao_externa"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": true,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 86
+    },
+    {
+      "id": "op-022",
+      "modulo": "Anotações",
+      "rota": "/notes",
+      "acao": "excluir anotação",
+      "tipo": "exclusão",
+      "prioridade": "registro",
+      "score": 4.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "anotacoes"
+      ],
+      "dependencias": [
+        "Backlog (cards vinculados)"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 87
+    },
+    {
+      "id": "op-082",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "portal do professor / contestações",
+      "tipo": "criação",
+      "prioridade": "registro",
+      "score": 4.3,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "contestacoes"
+      ],
+      "dependencias": [
+        "/contestacoes"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 88
+    },
+    {
+      "id": "op-018",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "aceitar aulas pelo aviso (professor)",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 4.0,
+      "marcas": [
+        "envio_ao_professor"
+      ],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "cronograma_mestre"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 89
+    },
+    {
+      "id": "op-028",
+      "modulo": "Minha IA",
+      "rota": "/minha-ia",
+      "acao": "cancelar proposta",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 3.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "ia_operacoes"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 90
+    },
+    {
+      "id": "op-066",
+      "modulo": "Módulo Administrativo — Controle de Diplomas",
+      "rota": "/admin#diplomas",
+      "acao": "excluir diploma",
+      "tipo": "exclusão",
+      "prioridade": "registro",
+      "score": 3.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "diplomas"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 91
+    },
+    {
+      "id": "op-093",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "excluir turma",
+      "tipo": "exclusão",
+      "prioridade": "registro",
+      "score": 3.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "turmas"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 92
+    },
+    {
+      "id": "op-100",
+      "modulo": "Professores",
+      "rota": "/professores",
+      "acao": "excluir professor",
+      "tipo": "exclusão",
+      "prioridade": "registro",
+      "score": 3.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "cad_professores"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 93
+    },
+    {
+      "id": "op-109",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "disciplinas como visitante",
+      "tipo": "edição",
+      "prioridade": "registro",
+      "score": 3.5,
+      "marcas": [],
+      "criterios": {
+        "grava": true,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [
+        "class_guest_enrollments"
+      ],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 94
+    },
+    {
+      "id": "op-012",
+      "modulo": "Notas",
+      "rota": "/grades",
+      "acao": "carregar notas por turma/disciplina",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 8,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 95
+    },
+    {
+      "id": "op-043",
+      "modulo": "Central de Notificações",
+      "rota": "/notification-center",
+      "acao": "listar turmas e estudantes",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 11,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 96
+    },
+    {
+      "id": "op-046",
+      "modulo": "Template de E-mail",
+      "rota": "/email-template",
+      "acao": "pré-visualizar template Evolução Pedagógica",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 97
+    },
+    {
+      "id": "op-047",
+      "modulo": "Gestão de Exceções",
+      "rota": "/gestao-excecoes",
+      "acao": "listar aulas e ocorrências",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 11,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 98
+    },
+    {
+      "id": "op-075",
+      "modulo": "Smart Finance",
+      "rota": "/smart-finance",
+      "acao": "carregar visão financeira",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 99
+    },
+    {
+      "id": "op-085",
+      "modulo": "Central de Impressões — Atestado de Matrícula",
+      "rota": "/central-impressoes/atestado-matricula",
+      "acao": "imprimir atestado por estudante",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 100
+    },
+    {
+      "id": "op-086",
+      "modulo": "Conteúdo Programático",
+      "rota": "/programmatic-content",
+      "acao": "listar planos por disciplina/turno",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 6,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 101
+    },
+    {
+      "id": "op-090",
+      "modulo": "Conteúdo Programático",
+      "rota": "/programmatic-content",
+      "acao": "relatórios por turno",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 102
+    },
+    {
+      "id": "op-097",
+      "modulo": "Turmas",
+      "rota": "/turmas",
+      "acao": "lista de presença em PDF",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [
+        "documento"
+      ],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": true,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 103
+    },
+    {
+      "id": "op-098",
+      "modulo": "Professores",
+      "rota": "/professores",
+      "acao": "listar professores e estatísticas",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 9,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 104
+    },
+    {
+      "id": "op-105",
+      "modulo": "Estudantes",
+      "rota": "/students",
+      "acao": "listar estudantes",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 3.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 12,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 105
+    },
+    {
+      "id": "op-032",
+      "modulo": "Aceite Cronograma",
+      "rota": "/aceite-cronograma",
+      "acao": "listar aulas e contratos para aceite",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 2.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 5,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 106
+    },
+    {
+      "id": "op-062",
+      "modulo": "Módulo Administrativo — Gestão de Cronogramas/Feriados",
+      "rota": "/admin#cronogramas",
+      "acao": "painel de status dos contratos",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 2.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 5,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 107
+    },
+    {
+      "id": "op-074",
+      "modulo": "Análise Preditiva",
+      "rota": "/predictive",
+      "acao": "carregar projeções e eventos",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 2.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 108
+    },
+    {
+      "id": "op-080",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "alertas de aceite pendente",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 2.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": true,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 109
+    },
+    {
+      "id": "op-019",
+      "modulo": "Anotações",
+      "rota": "/notes",
+      "acao": "listar anotações",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 1.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 110
+    },
+    {
+      "id": "op-038",
+      "modulo": "Backlog (Kanban)",
+      "rota": "/backlog",
+      "acao": "listar cards (Anotações, Presença, Notas)",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 1.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 3,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 111
+    },
+    {
+      "id": "op-081",
+      "modulo": "Pagamentos",
+      "rota": "/payroll",
+      "acao": "auditoria",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 1.3,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 1,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [
+        "/auditoria"
+      ],
+      "entra_no_second_brain": true,
+      "posicao": 112
+    },
+    {
+      "id": "op-036",
+      "modulo": "Direção e Secretaria",
+      "rota": "/autorizacoes",
+      "acao": "listar signatários",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 1.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 113
+    },
+    {
+      "id": "op-064",
+      "modulo": "Módulo Administrativo — Controle de Diplomas",
+      "rota": "/admin#diplomas",
+      "acao": "listar Kanban de diplomas",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 1.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 2,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 114
+    },
+    {
+      "id": "op-071",
+      "modulo": "Módulo Administrativo — Backup",
+      "rota": "/admin#backup",
+      "acao": "listar/baixar backups",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 0.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 115
+    },
+    {
+      "id": "op-114",
+      "modulo": "Confirmação do aluno",
+      "rota": "/confirmacao/$token",
+      "acao": "ver pendência",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 0.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 116
+    },
+    {
+      "id": "op-116",
+      "modulo": "Ciente do professor",
+      "rota": "/ciente/$token",
+      "acao": "ver aviso",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 0.5,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 1,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 117
+    },
+    {
+      "id": "op-002",
+      "modulo": "Portal",
+      "rota": "/portal",
+      "acao": "exibir portal",
+      "tipo": "leitura",
+      "prioridade": "registro",
+      "score": 0.0,
+      "marcas": [],
+      "criterios": {
+        "grava": false,
+        "dependentes": 0,
+        "telas": 0,
+        "dispara_aviso_evento": false,
+        "gera_altera_documento": false,
+        "integracao_externa": false,
+        "regra_de_negocio": false,
+        "auditoria": false
+      },
+      "tabelas_gravadas": [],
+      "dependencias": [],
+      "entra_no_second_brain": true,
+      "posicao": 118
+    }
+  ]
+}
